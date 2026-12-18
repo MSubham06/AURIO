@@ -1,0 +1,25 @@
+{
+  "name": "Audio",
+  "short_name": "Audio",
+  "description": "Personal music player with offline playlist downloads.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17151A",
+  "theme_color": "#2C2830",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./Golden%20Audio%20A%20Logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./Golden%20Audio%20A%20Logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

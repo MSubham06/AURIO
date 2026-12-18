@@ -1,0 +1,749 @@
+{
+  "playlists": [
+    {
+      "id": "bollywood-desi-dance",
+      "name": "Bollywood Desi Dance",
+      "description": "High-energy Bollywood party anthems, throwbacks, and desi dancefloor bangers.",
+      "cover": "covers/bollywood-desi-dance.jpg",
+      "tracks": [
+        {
+          "id": "bollywood-desi-dance-01",
+          "title": "No Entry - Ishq Di Galli Vich",
+          "artist": "Sonu Nigam & Alisha Chinai",
+          "src": "audio/bollywood-desi-dance/01 - No Entry - Ishq Di Galli Vich.mp3",
+          "duration": null,
+          "sizeMB": 4.0,
+          "cover": "covers/tracks/bollywood-desi-dance-01.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-02",
+          "title": "It's Magic",
+          "artist": "Taz Stereo Nation & Rajesh Roshan",
+          "src": "audio/bollywood-desi-dance/02 - It's Magic.mp3",
+          "duration": null,
+          "sizeMB": 4.62,
+          "cover": "covers/tracks/bollywood-desi-dance-02.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-03",
+          "title": "Dil Na Diya",
+          "artist": "Kunal Ganjawala",
+          "src": "audio/bollywood-desi-dance/03 - Dil Na Diya.mp3",
+          "duration": null,
+          "sizeMB": 5.67,
+          "cover": "covers/tracks/bollywood-desi-dance-03.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-04",
+          "title": "Nach Baliye",
+          "artist": "Shankar Mahadevan, Loy Mendonsa & Somya Raoh",
+          "src": "audio/bollywood-desi-dance/04 - Nach Baliye.mp3",
+          "duration": null,
+          "sizeMB": 5.52,
+          "cover": "covers/tracks/bollywood-desi-dance-04.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-05",
+          "title": "Jeene Ke Hain Chaar Din",
+          "artist": "Sonu Nigam & Sunidhi Chauhan",
+          "src": "audio/bollywood-desi-dance/05 - Jeene Ke Hain Chaar Din.mp3",
+          "duration": null,
+          "sizeMB": 4.04,
+          "cover": "covers/tracks/bollywood-desi-dance-05.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-06",
+          "title": "Just Chill",
+          "artist": "Sonu Nigam, Jayesh Gandhi & Amrita Kak",
+          "src": "audio/bollywood-desi-dance/06 - Just Chill.mp3",
+          "duration": null,
+          "sizeMB": 4.98,
+          "cover": "covers/tracks/bollywood-desi-dance-06.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-07",
+          "title": "It's the Time to Disco",
+          "artist": "Shankar-Ehsaan-Loy, KK, Shaan & Vasundhara Das",
+          "src": "audio/bollywood-desi-dance/07 - It's the Time to Disco.mp3",
+          "duration": null,
+          "sizeMB": 4.72,
+          "cover": "covers/tracks/bollywood-desi-dance-07.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-08",
+          "title": "Koi Kahe Kehta Rahe",
+          "artist": "Shankar Mahadevan, Shaan & KK",
+          "src": "audio/bollywood-desi-dance/08 - Koi Kahe Kehta Rahe.mp3",
+          "duration": null,
+          "sizeMB": 4.97,
+          "cover": "covers/tracks/bollywood-desi-dance-08.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-09",
+          "title": "Signal",
+          "artist": "Pritam, Remo Fernandes & Suzanne",
+          "src": "audio/bollywood-desi-dance/09 - Signal.mp3",
+          "duration": null,
+          "sizeMB": 3.69,
+          "cover": "covers/tracks/bollywood-desi-dance-09.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-10",
+          "title": "Ding Dong Dole",
+          "artist": "KK & Sunidhi Chauhan",
+          "src": "audio/bollywood-desi-dance/10 - Ding Dong Dole.mp3",
+          "duration": null,
+          "sizeMB": 5.26,
+          "cover": "covers/tracks/bollywood-desi-dance-10.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-11",
+          "title": "Main Toh Raste Se Ja Raha Tha",
+          "artist": "Alka Yagnik & Kumar Sanu",
+          "src": "audio/bollywood-desi-dance/11 - Main Toh Raste Se Ja Raha Tha.mp3",
+          "duration": null,
+          "sizeMB": 5.04,
+          "cover": "covers/tracks/bollywood-desi-dance-11.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-12",
+          "title": "Mirchi",
+          "artist": "DIVINE ft. MC Altaf, Stylo G & Phenom",
+          "src": "audio/bollywood-desi-dance/12 - Mirchi.mp3",
+          "duration": null,
+          "sizeMB": 3.01,
+          "cover": "covers/tracks/bollywood-desi-dance-12.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-13",
+          "title": "Dhak Dhak",
+          "artist": "Aanchal Tyagi, Raga, Rusha & Blizza",
+          "src": "audio/bollywood-desi-dance/13 - Dhak Dhak.mp3",
+          "duration": null,
+          "sizeMB": 3.21,
+          "cover": "covers/tracks/bollywood-desi-dance-13.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-14",
+          "title": "Balma",
+          "artist": "Bali ft. Aastha Gill",
+          "src": "audio/bollywood-desi-dance/14 - Balma.mp3",
+          "duration": null,
+          "sizeMB": 2.57,
+          "cover": "covers/tracks/bollywood-desi-dance-14.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-15",
+          "title": "White Brown Black",
+          "artist": "Avvy Sra & Karan Aujla",
+          "src": "audio/bollywood-desi-dance/15 - White Brown Black.mp3",
+          "duration": null,
+          "sizeMB": 2.69,
+          "cover": "covers/tracks/bollywood-desi-dance-15.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-16",
+          "title": "Joota Japani",
+          "artist": "KR$NA",
+          "src": "audio/bollywood-desi-dance/16 - Joota Japani.mp3",
+          "duration": null,
+          "sizeMB": 2.43,
+          "cover": "covers/tracks/bollywood-desi-dance-16.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-17",
+          "title": "Gangsta",
+          "artist": "Karan Aujla ft. YG",
+          "src": "audio/bollywood-desi-dance/17 - Gangsta.mp3",
+          "duration": null,
+          "sizeMB": 2.9,
+          "cover": "covers/tracks/bollywood-desi-dance-17.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-18",
+          "title": "Saiyaan Ji",
+          "artist": "Yo Yo Honey Singh & Neha Kakkar",
+          "src": "audio/bollywood-desi-dance/18 - Saiyaan Ji.mp3",
+          "duration": null,
+          "sizeMB": 3.35,
+          "cover": "covers/tracks/bollywood-desi-dance-18.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-19",
+          "title": "Laal Peeli Akhiyaan",
+          "artist": "Tanishk Bagchi & Romy",
+          "src": "audio/bollywood-desi-dance/19 - Laal Peeli Akhiyaan.mp3",
+          "duration": null,
+          "sizeMB": 2.85,
+          "cover": "covers/tracks/bollywood-desi-dance-19.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-20",
+          "title": "Yaad Aa Raha Hai",
+          "artist": "Bappi Lahiri",
+          "src": "audio/bollywood-desi-dance/20 - Yaad Aa Raha Hai.mp3",
+          "duration": null,
+          "sizeMB": 5.73,
+          "cover": "covers/tracks/bollywood-desi-dance-20.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-21",
+          "title": "Single",
+          "artist": "The Bilz & Kashif",
+          "src": "audio/bollywood-desi-dance/21 - Single.mp3",
+          "duration": null,
+          "sizeMB": 3.95,
+          "cover": "covers/tracks/bollywood-desi-dance-21.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-22",
+          "title": "Where's The Party Tonight",
+          "artist": "Shankar-Ehsaan-Loy, Shaan & Vasundhara Das",
+          "src": "audio/bollywood-desi-dance/22 - Where's The Party Tonight.mp3",
+          "duration": null,
+          "sizeMB": 5.81,
+          "cover": "covers/tracks/bollywood-desi-dance-22.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-23",
+          "title": "Party Rock Anthem",
+          "artist": "LMFAO ft. Lauren Bennett & GoonRock",
+          "src": "audio/bollywood-desi-dance/23 - Party Rock Anthem.mp3",
+          "duration": null,
+          "sizeMB": 4.03,
+          "cover": "covers/tracks/bollywood-desi-dance-23.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-24",
+          "title": "Tu Meri",
+          "artist": "Vishal-Shekhar & Vishal Dadlani",
+          "src": "audio/bollywood-desi-dance/24 - Tu Meri.mp3",
+          "duration": null,
+          "sizeMB": 3.92,
+          "cover": "covers/tracks/bollywood-desi-dance-24.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-25",
+          "title": "Subha Hone Na De",
+          "artist": "Pritam, Mika Singh & Shefali Alvares",
+          "src": "audio/bollywood-desi-dance/25 - Subha Hone Na De.mp3",
+          "duration": null,
+          "sizeMB": 4.14,
+          "cover": "covers/tracks/bollywood-desi-dance-25.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-26",
+          "title": "I Love It",
+          "artist": "Icona Pop ft. Charli XCX",
+          "src": "audio/bollywood-desi-dance/26 - I Love It.mp3",
+          "duration": null,
+          "sizeMB": 2.38,
+          "cover": "covers/tracks/bollywood-desi-dance-26.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-27",
+          "title": "Sadi Gali",
+          "artist": "Lehmber Hussainpuri",
+          "src": "audio/bollywood-desi-dance/27 - Sadi Gali.mp3",
+          "duration": null,
+          "sizeMB": 3.3,
+          "cover": "covers/tracks/bollywood-desi-dance-27.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-28",
+          "title": "Chaar Botal Vodka",
+          "artist": "Yo Yo Honey Singh",
+          "src": "audio/bollywood-desi-dance/28 - Chaar Botal Vodka.mp3",
+          "duration": null,
+          "sizeMB": 3.36,
+          "cover": "covers/tracks/bollywood-desi-dance-28.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-29",
+          "title": "Char Baj Gaye",
+          "artist": "Sachin-Jigar & Hard Kaur",
+          "src": "audio/bollywood-desi-dance/29 - Char Baj Gaye.mp3",
+          "duration": null,
+          "sizeMB": 3.33,
+          "cover": "covers/tracks/bollywood-desi-dance-29.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-30",
+          "title": "Party On My Mind",
+          "artist": "KK, Shefali Alvares & Yo Yo Honey Singh",
+          "src": "audio/bollywood-desi-dance/30 - Party On My Mind.mp3",
+          "duration": null,
+          "sizeMB": 2.14,
+          "cover": "covers/tracks/bollywood-desi-dance-30.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-31",
+          "title": "Uff Teri Adaa",
+          "artist": "Shankar Mahadevan & Alyssa Mendonsa",
+          "src": "audio/bollywood-desi-dance/31 - Uff Teri Adaa.mp3",
+          "duration": null,
+          "sizeMB": 2.69,
+          "cover": "covers/tracks/bollywood-desi-dance-31.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-32",
+          "title": "Sunny Sunny",
+          "artist": "Yo Yo Honey Singh & Neha Kakkar",
+          "src": "audio/bollywood-desi-dance/32 - Sunny Sunny.mp3",
+          "duration": null,
+          "sizeMB": 3.25,
+          "cover": "covers/tracks/bollywood-desi-dance-32.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-33",
+          "title": "Hookah Bar (Romanian Club Mix)",
+          "artist": "DJ A.Sen & DJ Amann",
+          "src": "audio/bollywood-desi-dance/33 - Hookah Bar (Romanian Club Mix).mp3",
+          "duration": null,
+          "sizeMB": 3.66,
+          "cover": "covers/tracks/bollywood-desi-dance-33.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-34",
+          "title": "Softly (Tiesto Remix)",
+          "artist": "Karan Aujla & Ikky",
+          "src": "audio/bollywood-desi-dance/34 - Softly (Tiesto Remix).mp3",
+          "duration": null,
+          "sizeMB": 2.09,
+          "cover": "covers/tracks/bollywood-desi-dance-34.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-35",
+          "title": "Taambdi Chaamdi",
+          "artist": "Kratex & Shreyas",
+          "src": "audio/bollywood-desi-dance/35 - Taambdi Chaamdi.mp3",
+          "duration": null,
+          "sizeMB": 3.44,
+          "cover": "covers/tracks/bollywood-desi-dance-35.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-36",
+          "title": "Ghafoor",
+          "artist": "Shashwat Sachdev, Shilpa Rao & Ujwal Gupta",
+          "src": "audio/bollywood-desi-dance/36 - Ghafoor.mp3",
+          "duration": null,
+          "sizeMB": 2.54,
+          "cover": "covers/tracks/bollywood-desi-dance-36.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-37",
+          "title": "Golmaal",
+          "artist": "Vishal-Shekhar, Anushka Manchanda & Vishal Dadlani",
+          "src": "audio/bollywood-desi-dance/37 - Golmaal.mp3",
+          "duration": null,
+          "sizeMB": 2.96,
+          "cover": "covers/tracks/bollywood-desi-dance-37.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-38",
+          "title": "Pappu Can't Dance",
+          "artist": "Benny Dayal & Naresh Iyer",
+          "src": "audio/bollywood-desi-dance/38 - Pappu Can't Dance.mp3",
+          "duration": null,
+          "sizeMB": 4.03,
+          "cover": "covers/tracks/bollywood-desi-dance-38.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-39",
+          "title": "Dance Pe Chance",
+          "artist": "Salim-Sulaiman, Sunidhi Chauhan & Labh Janjua",
+          "src": "audio/bollywood-desi-dance/39 - Dance Pe Chance.mp3",
+          "duration": null,
+          "sizeMB": 2.21,
+          "cover": "covers/tracks/bollywood-desi-dance-39.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-40",
+          "title": "Shut Up & Bounce",
+          "artist": "Vishal-Shekhar, Sunidhi Chauhan & Vishal Dadlani",
+          "src": "audio/bollywood-desi-dance/40 - Shut Up & Bounce.mp3",
+          "duration": null,
+          "sizeMB": 3.9,
+          "cover": "covers/tracks/bollywood-desi-dance-40.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-41",
+          "title": "Aal Izz Well",
+          "artist": "Sonu Nigam, Swanand Kirkire & Shaan",
+          "src": "audio/bollywood-desi-dance/41 - Aal Izz Well.mp3",
+          "duration": null,
+          "sizeMB": 4.34,
+          "cover": "covers/tracks/bollywood-desi-dance-41.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-42",
+          "title": "Chammak Challo",
+          "artist": "Vishal-Shekhar, Akon & Hamsika Iyer",
+          "src": "audio/bollywood-desi-dance/42 - Chammak Challo.mp3",
+          "duration": null,
+          "sizeMB": 3.82,
+          "cover": "covers/tracks/bollywood-desi-dance-42.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-43",
+          "title": "Desi Girl",
+          "artist": "Vishal-Shekhar, Shankar Mahadevan & Sunidhi Chauhan",
+          "src": "audio/bollywood-desi-dance/43 - Desi Girl.mp3",
+          "duration": null,
+          "sizeMB": 4.68,
+          "cover": "covers/tracks/bollywood-desi-dance-43.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-44",
+          "title": "Barbie Girl",
+          "artist": "Aqua",
+          "src": "audio/bollywood-desi-dance/44 - Barbie Girl.mp3",
+          "duration": null,
+          "sizeMB": 3.07,
+          "cover": "covers/tracks/bollywood-desi-dance-44.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-45",
+          "title": "Aaj Ki Raat",
+          "artist": "Alisha Chinai, Mahalakshmi Iyer & Sonu Nigam",
+          "src": "audio/bollywood-desi-dance/45 - Aaj Ki Raat.mp3",
+          "duration": null,
+          "sizeMB": 6.04,
+          "cover": "covers/tracks/bollywood-desi-dance-45.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-46",
+          "title": "True Stories",
+          "artist": "AP Dhillon & Shinda Kahlon",
+          "src": "audio/bollywood-desi-dance/46 - True Stories.mp3",
+          "duration": null,
+          "sizeMB": 1.86,
+          "cover": "covers/tracks/bollywood-desi-dance-46.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-47",
+          "title": "Dil Dooba",
+          "artist": "Sonu Nigam & Shreya Ghoshal",
+          "src": "audio/bollywood-desi-dance/47 - Dil Dooba.mp3",
+          "duration": null,
+          "sizeMB": 3.47,
+          "cover": "covers/tracks/bollywood-desi-dance-47.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-48",
+          "title": "Lonely At The Top",
+          "artist": "Asake",
+          "src": "audio/bollywood-desi-dance/48 - Lonely At The Top.mp3",
+          "duration": null,
+          "sizeMB": 2.41,
+          "cover": "covers/tracks/bollywood-desi-dance-48.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-49",
+          "title": "Balam Pichkari",
+          "artist": "Vishal Dadlani & Shalmali Kholgade",
+          "src": "audio/bollywood-desi-dance/49 - Balam Pichkari.mp3",
+          "duration": null,
+          "sizeMB": 4.43,
+          "cover": "covers/tracks/bollywood-desi-dance-49.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-50",
+          "title": "ABCD",
+          "artist": "Benny Dayal & Shefali Alvares",
+          "src": "audio/bollywood-desi-dance/50 - ABCD.mp3",
+          "duration": null,
+          "sizeMB": 3.33,
+          "cover": "covers/tracks/bollywood-desi-dance-50.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-51",
+          "title": "Faltu (Aal Tu Jalal Tu)",
+          "artist": "Sachin-Jigar & Mika Singh",
+          "src": "audio/bollywood-desi-dance/51 - Faltu (Aal Tu Jalal Tu).mp3",
+          "duration": null,
+          "sizeMB": 4.33,
+          "cover": "covers/tracks/bollywood-desi-dance-51.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-52",
+          "title": "Radha",
+          "artist": "Vishal-Shekhar, Shreya Ghoshal & Udit Narayan",
+          "src": "audio/bollywood-desi-dance/52 - Radha.mp3",
+          "duration": null,
+          "sizeMB": 5.22,
+          "cover": "covers/tracks/bollywood-desi-dance-52.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-53",
+          "title": "Ooh La La",
+          "artist": "Bappi Lahiri & Shreya Ghoshal",
+          "src": "audio/bollywood-desi-dance/53 - Ooh La La.mp3",
+          "duration": null,
+          "sizeMB": 4.2,
+          "cover": "covers/tracks/bollywood-desi-dance-53.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-54",
+          "title": "Cutiepie",
+          "artist": "Pritam, Pardeep Singh Sran & Nakash Aziz",
+          "src": "audio/bollywood-desi-dance/54 - Cutiepie.mp3",
+          "duration": null,
+          "sizeMB": 4.37,
+          "cover": "covers/tracks/bollywood-desi-dance-54.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-55",
+          "title": "Girls Like To Swing",
+          "artist": "Sunidhi Chauhan",
+          "src": "audio/bollywood-desi-dance/55 - Girls Like To Swing.mp3",
+          "duration": null,
+          "sizeMB": 3.71,
+          "cover": "covers/tracks/bollywood-desi-dance-55.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-56",
+          "title": "Naughty Naughty",
+          "artist": "Anushka Manchanda & Vishal-Shekhar",
+          "src": "audio/bollywood-desi-dance/56 - Naughty Naughty.mp3",
+          "duration": null,
+          "sizeMB": 3.35,
+          "cover": "covers/tracks/bollywood-desi-dance-56.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-57",
+          "title": "Jee Karda",
+          "artist": "Labh Janjua, Suzie Q & Pritam",
+          "src": "audio/bollywood-desi-dance/57 - Jee Karda.mp3",
+          "duration": null,
+          "sizeMB": 4.44,
+          "cover": "covers/tracks/bollywood-desi-dance-57.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-58",
+          "title": "Lat Lag Gayee",
+          "artist": "Benny Dayal & Shalmali Kholgade",
+          "src": "audio/bollywood-desi-dance/58 - Lat Lag Gayee.mp3",
+          "duration": null,
+          "sizeMB": 4.24,
+          "cover": "covers/tracks/bollywood-desi-dance-58.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-59",
+          "title": "The Disco Song (Disco Deewane)",
+          "artist": "Vishal-Shekhar, Benny Dayal & Sunidhi Chauhan",
+          "src": "audio/bollywood-desi-dance/59 - The Disco Song (Disco Deewane).mp3",
+          "duration": null,
+          "sizeMB": 5.21,
+          "cover": "covers/tracks/bollywood-desi-dance-59.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-60",
+          "title": "High Heels",
+          "artist": "Jaz Dhami & Yo Yo Honey Singh",
+          "src": "audio/bollywood-desi-dance/60 - High Heels.mp3",
+          "duration": null,
+          "sizeMB": 3.32,
+          "cover": "covers/tracks/bollywood-desi-dance-60.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-61",
+          "title": "Bachna Ae Haseeno",
+          "artist": "Vishal-Shekhar, Kishore Kumar & Vishal Dadlani",
+          "src": "audio/bollywood-desi-dance/61 - Bachna Ae Haseeno.mp3",
+          "duration": null,
+          "sizeMB": 3.07,
+          "cover": "covers/tracks/bollywood-desi-dance-61.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-62",
+          "title": "Ek Main Aur Ekk Tu",
+          "artist": "Benny Dayal, Anushka Manchanda & Shefali Alvares",
+          "src": "audio/bollywood-desi-dance/62 - Ek Main Aur Ekk Tu.mp3",
+          "duration": null,
+          "sizeMB": 4.25,
+          "cover": "covers/tracks/bollywood-desi-dance-62.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-63",
+          "title": "Pehli Baar",
+          "artist": "Siddharth Mahadevan & Sukriti Kakar",
+          "src": "audio/bollywood-desi-dance/63 - Pehli Baar.mp3",
+          "duration": null,
+          "sizeMB": 4.03,
+          "cover": "covers/tracks/bollywood-desi-dance-63.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-64",
+          "title": "Gulabi",
+          "artist": "Jigar Saraiya & Priya Saraiya",
+          "src": "audio/bollywood-desi-dance/64 - Gulabi.mp3",
+          "duration": null,
+          "sizeMB": 3.81,
+          "cover": "covers/tracks/bollywood-desi-dance-64.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-65",
+          "title": "Ik Junoon (Paint It Red)",
+          "artist": "Shankar-Ehsaan-Loy & Vishal Dadlani",
+          "src": "audio/bollywood-desi-dance/65 - Ik Junoon (Paint It Red).mp3",
+          "duration": null,
+          "sizeMB": 4.81,
+          "cover": "covers/tracks/bollywood-desi-dance-65.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-66",
+          "title": "Offo",
+          "artist": "Amitabh Bhattacharya & Aditi Singh Sharma",
+          "src": "audio/bollywood-desi-dance/66 - Offo.mp3",
+          "duration": null,
+          "sizeMB": 3.54,
+          "cover": "covers/tracks/bollywood-desi-dance-66.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-67",
+          "title": "Love You Zindagi",
+          "artist": "Amit Trivedi & Jasleen Royal",
+          "src": "audio/bollywood-desi-dance/67 - Love You Zindagi.mp3",
+          "duration": null,
+          "sizeMB": 3.58,
+          "cover": "covers/tracks/bollywood-desi-dance-67.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-68",
+          "title": "I Hate You (Like I Love You)",
+          "artist": "Keerthi Sagathia, Shazneen Arethna & Sona Mohapatra",
+          "src": "audio/bollywood-desi-dance/68 - I Hate You (Like I Love You).mp3",
+          "duration": null,
+          "sizeMB": 5.33,
+          "cover": "covers/tracks/bollywood-desi-dance-68.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-69",
+          "title": "Mahiya",
+          "artist": "Suzanne D'Mello",
+          "src": "audio/bollywood-desi-dance/69 - Mahiya.mp3",
+          "duration": null,
+          "sizeMB": 3.93,
+          "cover": "covers/tracks/bollywood-desi-dance-69.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-70",
+          "title": "Crazy Kiya Re",
+          "artist": "Sunidhi Chauhan",
+          "src": "audio/bollywood-desi-dance/70 - Crazy Kiya Re.mp3",
+          "duration": null,
+          "sizeMB": 4.65,
+          "cover": "covers/tracks/bollywood-desi-dance-70.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-71",
+          "title": "Move Your Body",
+          "artist": "Shankar-Ehsaan-Loy, Hard Kaur & Earl",
+          "src": "audio/bollywood-desi-dance/71 - Move Your Body.mp3",
+          "duration": null,
+          "sizeMB": 3.22,
+          "cover": "covers/tracks/bollywood-desi-dance-71.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-72",
+          "title": "Paisa Paisa",
+          "artist": "RDB, Manak-E & Selina",
+          "src": "audio/bollywood-desi-dance/72 - Paisa Paisa.mp3",
+          "duration": null,
+          "sizeMB": 3.59,
+          "cover": "covers/tracks/bollywood-desi-dance-72.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-73",
+          "title": "Aahun Aahun",
+          "artist": "Neeraj Shridhar, Master Saleem & Suzie Q",
+          "src": "audio/bollywood-desi-dance/73 - Aahun Aahun.mp3",
+          "duration": null,
+          "sizeMB": 4.41,
+          "cover": "covers/tracks/bollywood-desi-dance-73.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-74",
+          "title": "Soni De Nakhre",
+          "artist": "Wajid, Labh Janjua & Sneha Pant",
+          "src": "audio/bollywood-desi-dance/74 - Soni De Nakhre.mp3",
+          "duration": null,
+          "sizeMB": 3.62,
+          "cover": "covers/tracks/bollywood-desi-dance-74.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-75",
+          "title": "Dope Shope",
+          "artist": "Yo Yo Honey Singh & Deep Money",
+          "src": "audio/bollywood-desi-dance/75 - Dope Shope.mp3",
+          "duration": null,
+          "sizeMB": 2.92,
+          "cover": "covers/tracks/bollywood-desi-dance-75.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-76",
+          "title": "Ae Meri Zohrajabeen",
+          "artist": "Himesh Reshammiya",
+          "src": "audio/bollywood-desi-dance/76 - Ae Meri Zohrajabeen.mp3",
+          "duration": null,
+          "sizeMB": 4.87,
+          "cover": "covers/tracks/bollywood-desi-dance-76.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-77",
+          "title": "Ishq Kameena",
+          "artist": "Alka Yagnik & Sonu Nigam",
+          "src": "audio/bollywood-desi-dance/77 - Ishq Kameena.mp3",
+          "duration": null,
+          "sizeMB": 4.94,
+          "cover": "covers/tracks/bollywood-desi-dance-77.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-78",
+          "title": "Aankhein Khuli",
+          "artist": "Lata Mangeshkar & Udit Narayan",
+          "src": "audio/bollywood-desi-dance/78 - Aankhein Khuli.mp3",
+          "duration": null,
+          "sizeMB": 8.17,
+          "cover": "covers/tracks/bollywood-desi-dance-78.jpg"
+        },
+        {
+          "id": "bollywood-desi-dance-79",
+          "title": "Aisa Jadoo",
+          "artist": "Sunidhi Chauhan",
+          "src": "audio/bollywood-desi-dance/79 - Aisa Jadoo.mp3",
+          "duration": null,
+          "sizeMB": 2.92,
+          "cover": "covers/tracks/bollywood-desi-dance-79.jpg"
+        }
+      ]
+    },
+    {
+      "id": "live-concert",
+      "name": "Live Concert",
+      "description": "Full-length live DJ sets recorded straight from the dancefloor.",
+      "cover": "covers/live-concert.jpg",
+      "tracks": [
+        {
+          "id": "live-concert-01",
+          "title": "Bollywood Throwbacks, Desi Hip Hop & Baile Funk (Hyderabad Live)",
+          "artist": "DJ Xirex",
+          "src": "audio/live-concert/01 - Bollywood Throwbacks, Desi Hip Hop & Baile Funk (Hyderabad Live).mp3",
+          "duration": null,
+          "sizeMB": 55.16,
+          "cover": "covers/tracks/live-concert-01.jpg"
+        },
+        {
+          "id": "live-concert-02",
+          "title": "Bollywood Hits — Diwali Set (Jaipur Live)",
+          "artist": "DJ Xirex",
+          "src": "audio/live-concert/02 - Bollywood Hits — Diwali Set (Jaipur Live).mp3",
+          "duration": null,
+          "sizeMB": 52.82,
+          "cover": "covers/tracks/live-concert-02.jpg"
+        }
+      ]
+    }
+  ]
+}
