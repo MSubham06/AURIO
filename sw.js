@@ -1,11 +1,14 @@
-const APP_CACHE = 'audio-app-shell-v2';
-const AUDIO_CACHE = 'audio-offline-tracks-v1';
+const APP_CACHE = 'aurio-app-shell-v4';
+const AUDIO_CACHE = 'aurio-offline-tracks-v1';
 
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
   './tracks.json',
+  './assets/aurio-mark.png',
+  './assets/icon-dark-192.png',
+  './assets/icon-dark-512.png',
   './Golden%20Audio%20A%20Logo.png'
 ];
 
@@ -55,7 +58,7 @@ async function handleCachedAudio(request) {
     });
   }
 
-  // Serve 206 Partial Content for seeking and iOS/mobile playback
+  // Serve 206 Partial Content for scrubbing and iOS Safari playback
   const blob = await cachedResponse.blob();
   const totalSize = blob.size;
   const match = /bytes=(\d+)-(\d*)/.exec(rangeHeader);
@@ -94,6 +97,17 @@ async function handleCachedAudio(request) {
   });
 }
 
+async function cacheFirstImage(request) {
+  const cache = await caches.open(APP_CACHE);
+  const cached = await cache.match(request, { ignoreSearch: true });
+  if (cached) return cached;
+  const res = await fetch(request);
+  if (res && res.ok) {
+    cache.put(request, res.clone());
+  }
+  return res;
+}
+
 async function networkFirstAppShell(request) {
   const cache = await caches.open(APP_CACHE);
   try {
@@ -120,12 +134,23 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  const isAudio =
-    url.pathname.includes('/audio/') ||
-    url.pathname.toLowerCase().endsWith('.mp3');
+  const pathLower = url.pathname.toLowerCase();
+  const isAudio = pathLower.includes('/audio/') || pathLower.endsWith('.mp3');
+  const isImage =
+    pathLower.includes('/covers/') ||
+    pathLower.includes('/assets/') ||
+    pathLower.endsWith('.jpg') ||
+    pathLower.endsWith('.jpeg') ||
+    pathLower.endsWith('.png') ||
+    pathLower.endsWith('.webp');
 
   if (isAudio) {
     event.respondWith(handleCachedAudio(request));
+    return;
+  }
+
+  if (isImage) {
+    event.respondWith(cacheFirstImage(request));
     return;
   }
 

@@ -1947,6 +1947,341 @@
       text-overflow: ellipsis;
     }
 
+    
+    /* =========================================================
+       BOTTOM SHEETS (SLEEP TIMER & BASS PUSHER / EQ)
+       ========================================================= */
+    .np-bottom-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding-top: 8px;
+      margin-top: 2px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .np-util-btn {
+      flex-direction: column;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 8, 0.74);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 102;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .tool-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: min(440px, 100vw);
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, rgba(38, 33, 46, 0.97) 0%, rgba(16, 13, 21, 0.99) 100%);
+      border: 1px solid var(--border-purple);
+      border-bottom: none;
+      border-radius: 22px 22px 0 0;
+      padding: 12px 20px calc(24px + var(--safe-bottom)) 20px;
+      z-index: 105;
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.72);
+      transform: translate(-50%, 105%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .tool-sheet.open {
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    .tool-sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 auto 14px auto;
+    }
+
+    .tool-sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tool-sheet-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .tool-sheet-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Sleep Timer Controls */
+    .sleep-active-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      margin-bottom: 14px;
+    }
+
+    .sleep-active-banner.visible { display: flex; }
+
+    .sleep-countdown-big {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sleep-countdown-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .sleep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .preset-chip {
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 11px;
+      background: rgba(44, 40, 48, 0.65);
+      border: 1px solid var(--border-hairline);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-chip:hover {
+      background: rgba(107, 88, 124, 0.3);
+      border-color: var(--border-purple);
+    }
+
+    .preset-chip.active {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    .custom-sleep-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .custom-sleep-input {
+      flex: 1;
+      height: 42px;
+      background: rgba(18, 15, 22, 0.8);
+      border: 1px solid var(--border-purple);
+      border-radius: 11px;
+      padding: 0 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .custom-sleep-input:focus {
+      border-color: var(--gold);
+    }
+
+    .gold-cta-btn {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 11px;
+      background: var(--gold-grad);
+      color: var(--gold-text);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Bass Pusher & EQ Controls */
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .switch-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-track {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(107, 88, 124, 0.42);
+      border: 1px solid var(--border-purple);
+      position: relative;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .switch-input:checked + .switch-track {
+      background: var(--gold-grad);
+      border-color: var(--gold);
+    }
+
+    .switch-input:checked + .switch-track::after {
+      transform: translateX(20px);
+      background: var(--gold-text);
+    }
+
+    .eq-presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .eq-preset-pill {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(44, 40, 48, 0.65);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .eq-preset-pill:hover { color: var(--text-primary); border-color: var(--border-purple); }
+
+    .eq-preset-pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    .eq-sliders-box {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(11, 9, 14, 0.48);
+      border: 1px solid var(--border-hairline);
+      transition: opacity 0.2s ease;
+    }
+
+    .eq-sliders-box.disabled {
+      opacity: 0.48;
+    }
+
+    .eq-band-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .eq-band-freq {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .eq-db-pill {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .eq-foot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .eq-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    @media (min-width: 821px) {
+      .tool-sheet {
+        bottom: 50%;
+        border-bottom: 1px solid var(--border-purple);
+        border-radius: 20px;
+        transform: translate(-50%, 60%) scale(0.96);
+        opacity: 0;
+        transition: transform 0.24s ease, opacity 0.22s ease;
+      }
+      .tool-sheet.open {
+        transform: translate(-50%, 50%) scale(1);
+        opacity: 1;
+      }
+      .tool-sheet-handle { display: none; }
+    }
+
     /* =========================================================
        MODAL & TOAST
        ========================================================= */
@@ -2357,6 +2692,26 @@
       </div>
 
       <div class="player-right">
+        <button class="ctrl-btn" id="deskEqBtn" onclick="openEqSheet()" title="Bass Pusher & EQ" aria-label="Bass Pusher and EQ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+        </button>
+
+        <button class="ctrl-btn" id="deskSleepBtn" onclick="openSleepSheet()" title="Sleep Timer" aria-label="Sleep Timer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
         <button class="ctrl-btn" onclick="toggleQueue(true)" title="Queue" aria-label="Queue">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="8" y1="6" x2="21" y2="6"></line>
@@ -2522,16 +2877,39 @@
         </div>
 
         <div class="np-bottom-bar">
+          <button class="np-util-btn" id="npEqBtn" onclick="openEqSheet()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+            <span id="npEqText">Bass EQ</span>
+          </button>
+
+          <button class="np-util-btn" id="npSleepBtn" onclick="openSleepSheet()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span id="npSleepText">Sleep</span>
+          </button>
+
           <button class="np-util-btn" id="npOfflineStatusBtn" onclick="toggleOfflineCurrent()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            <span id="npOfflineStatusText">Save Offline</span>
+            <span id="npOfflineStatusText">Save</span>
           </button>
+
           <button class="np-util-btn" onclick="toggleQueue(true)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="8" y1="6" x2="21" y2="6"></line>
               <line x1="8" y1="12" x2="21" y2="12"></line>
               <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -2539,7 +2917,7 @@
               <line x1="3" y1="12" x2="3.01" y2="12"></line>
               <line x1="3" y1="18" x2="3.01" y2="18"></line>
             </svg>
-            Up Next
+            <span>Up Next</span>
           </button>
         </div>
       </div>
@@ -2560,6 +2938,111 @@
     </div>
     <div class="queue-body" id="queueBody"></div>
   </aside>
+
+  <!-- ==================== SLEEP TIMER & BASS EQ SHEETS ==================== -->
+  <div class="sheet-backdrop" id="toolSheetBackdrop" onclick="closeToolSheets()"></div>
+
+  <section class="tool-sheet" id="sleepSheet" aria-label="Sleep Timer">
+    <div class="tool-sheet-handle"></div>
+    <div class="tool-sheet-header">
+      <div>
+        <div class="tool-sheet-title">Sleep Timer</div>
+        <div class="tool-sheet-sub">Gently fades out audio before pausing</div>
+      </div>
+      <button class="icon-action-btn" onclick="closeToolSheets()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sleep-active-banner" id="sleepActiveBanner">
+      <div>
+        <div class="sleep-countdown-big" id="sleepCountdownBig">00:00</div>
+        <div class="sleep-countdown-sub" id="sleepCountdownSub">Music will fade out &amp; pause</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="pill-btn active" id="sleepPlus5Btn" onclick="addSleepMinutes(5)" style="height:32px; padding:0 11px;">+5m</button>
+        <button class="pill-btn danger" onclick="cancelSleepTimer()" style="height:32px; padding:0 11px;">Off</button>
+      </div>
+    </div>
+
+    <div class="sleep-grid" id="sleepPresetGrid">
+      <button class="preset-chip" data-sleep-min="10" onclick="startSleepTimer(10)">10 minutes</button>
+      <button class="preset-chip" data-sleep-min="15" onclick="startSleepTimer(15)">15 minutes</button>
+      <button class="preset-chip" data-sleep-min="30" onclick="startSleepTimer(30)">30 minutes</button>
+      <button class="preset-chip" data-sleep-min="45" onclick="startSleepTimer(45)">45 minutes</button>
+      <button class="preset-chip" data-sleep-min="60" onclick="startSleepTimer(60)">60 minutes</button>
+      <button class="preset-chip" data-sleep-min="track" onclick="startSleepEndOfTrack()">End of Track</button>
+    </div>
+
+    <div class="custom-sleep-row">
+      <input type="number" class="custom-sleep-input" id="customSleepInput" min="1" max="360" placeholder="Custom minutes (e.g. 25)" />
+      <button class="gold-cta-btn" onclick="applyCustomSleep()">Set Timer</button>
+    </div>
+  </section>
+
+  <section class="tool-sheet" id="eqSheet" aria-label="Bass Pusher and Equalizer">
+    <div class="tool-sheet-handle"></div>
+    <div class="tool-sheet-header">
+      <div>
+        <div class="tool-sheet-title">Bass Pusher &amp; EQ</div>
+        <div class="tool-sheet-sub">Custom sub-bass boost with soft limiter</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <label class="switch-wrap" title="Enable Bass Pusher & EQ">
+          <input type="checkbox" class="switch-input" id="eqEnableToggle" onchange="toggleEqEnabled(this.checked)" />
+          <span class="switch-track"></span>
+        </label>
+        <button class="icon-action-btn" onclick="closeToolSheets()" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="eq-presets-row" id="eqPresetsRow">
+      <button class="eq-preset-pill" data-eq-preset="flat" onclick="applyEqPreset('flat')">Flat</button>
+      <button class="eq-preset-pill" data-eq-preset="club" onclick="applyEqPreset('club')">Bollywood Club</button>
+      <button class="eq-preset-pill" data-eq-preset="sub" onclick="applyEqPreset('sub')">Deep Sub</button>
+      <button class="eq-preset-pill" data-eq-preset="party" onclick="applyEqPreset('party')">Party Punch</button>
+      <button class="eq-preset-pill" data-eq-preset="vocal" onclick="applyEqPreset('vocal')">Vocal Clear</button>
+    </div>
+
+    <div class="eq-sliders-box" id="eqSlidersBox">
+      <div>
+        <div class="eq-band-head">
+          <span>Bass Pusher<span class="eq-band-freq">65 Hz Sub</span></span>
+          <span class="eq-db-pill" id="eqBassVal">0.0 dB</span>
+        </div>
+        <input type="range" class="range-slider" id="eqBassSlider" min="0" max="14" step="0.5" value="0" oninput="onEqSliderInput('bass', this.value)" />
+      </div>
+
+      <div>
+        <div class="eq-band-head">
+          <span>Mid<span class="eq-band-freq">1 kHz</span></span>
+          <span class="eq-db-pill" id="eqMidVal">0.0 dB</span>
+        </div>
+        <input type="range" class="range-slider" id="eqMidSlider" min="-6" max="6" step="0.5" value="0" oninput="onEqSliderInput('mid', this.value)" />
+      </div>
+
+      <div>
+        <div class="eq-band-head">
+          <span>Treble<span class="eq-band-freq">8 kHz</span></span>
+          <span class="eq-db-pill" id="eqTrebleVal">0.0 dB</span>
+        </div>
+        <input type="range" class="range-slider" id="eqTrebleSlider" min="-6" max="6" step="0.5" value="0" oninput="onEqSliderInput('treble', this.value)" />
+      </div>
+    </div>
+
+    <div class="eq-foot-row">
+      <p class="eq-hint">Soft limiter prevents distortion. Keep off if iOS pauses audio when locking screen.</p>
+      <button class="pill-btn" onclick="applyEqPreset('flat')" style="height:32px; padding:0 12px; flex-shrink:0;">Reset</button>
+    </div>
+  </section>
 
   <!-- ==================== CONFIRM MODAL ==================== -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
@@ -2585,7 +3068,7 @@
        ========================================================= */
     const APP_NAME = 'AURIO';
     const ICON_FALLBACK = './assets/icon-dark-512.png';
-    const APP_CACHE = 'aurio-app-shell-v3';
+    const APP_CACHE = 'aurio-app-shell-v4';
     const AUDIO_CACHE = 'aurio-offline-tracks-v1';
 
     const STORAGE_KEYS = {
@@ -2594,7 +3077,8 @@
       shuffle: 'aurio_shuffle_v1',
       repeat: 'aurio_repeat_v1',
       durations: 'aurio_durations_v1',
-      lastTrack: 'aurio_last_track_v1'
+      lastTrack: 'aurio_last_track_v1',
+      eq: 'aurio_eq_v1'
     };
 
     const audio = document.getElementById('audioEl');
@@ -3523,24 +4007,24 @@
         npOff.innerHTML = ICONS.download(20);
         npOff.className = 'icon-action-btn';
         npOffStatusBtn.classList.remove('gold');
-        npOffStatusText.textContent = 'Save Offline';
+        npOffStatusText.textContent = 'Save';
       } else if (state.downloadingIds.has(track.id)) {
         npOff.innerHTML = ICONS.spinner(20);
         npOff.className = 'icon-action-btn spinning';
         npOffStatusBtn.classList.add('gold');
-        npOffStatusText.textContent = 'Downloading...';
+        npOffStatusText.textContent = 'Saving';
       } else if (state.cachedUrls.has(track.url)) {
         npOff.innerHTML = ICONS.checkCircle(20);
         npOff.className = 'icon-action-btn cached';
         npOff.title = 'Downloaded — tap to remove from device';
         npOffStatusBtn.classList.add('gold');
-        npOffStatusText.textContent = 'Saved on Device';
+        npOffStatusText.textContent = 'Saved';
       } else {
         npOff.innerHTML = ICONS.download(20);
         npOff.className = 'icon-action-btn';
         npOff.title = 'Download track for offline listening';
         npOffStatusBtn.classList.remove('gold');
-        npOffStatusText.textContent = 'Save Offline';
+        npOffStatusText.textContent = 'Save';
       }
 
       syncNowPlayingMicroStatus();
@@ -3642,6 +4126,7 @@
 
     audio.addEventListener('play', () => {
       state.isPlaying = true;
+      ensureEqReadyOnPlay();
       syncPlayIcons();
     });
 
@@ -3652,7 +4137,13 @@
       if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
     });
 
-    audio.addEventListener('ended', () => { playNext(true); });
+    audio.addEventListener('ended', () => {
+      if (sleepState.mode === 'track') {
+        finishSleepTimer('Sleep timer ended after track');
+        return;
+      }
+      playNext(true);
+    });
 
     audio.addEventListener('loadedmetadata', () => {
       if (Number.isFinite(audio.duration) && state.currentTrackId) {
@@ -4457,6 +4948,7 @@
         closeNowPlaying();
         toggleQueue(false);
         closeModal();
+        closeToolSheets();
       }
     });
 
@@ -4473,6 +4965,398 @@
       updateOnlineStatus();
       showToast('Offline mode — saved tracks are ready');
     });
+
+    /* =========================================================
+       SLEEP TIMER (PRESETS, CUSTOM, END OF TRACK, 10s FADE-OUT)
+       ========================================================= */
+    const sleepState = {
+      mode: null,          // null | 'countdown' | 'track'
+      endTime: 0,
+      presetKey: null,
+      intervalId: null,
+      fading: false
+    };
+
+    function openSleepSheet() {
+      closeToolSheets(true);
+      document.getElementById('toolSheetBackdrop').classList.add('open');
+      document.getElementById('sleepSheet').classList.add('open');
+      syncSleepUI();
+    }
+
+    function openEqSheet() {
+      closeToolSheets(true);
+      document.getElementById('toolSheetBackdrop').classList.add('open');
+      document.getElementById('eqSheet').classList.add('open');
+      syncEqUI();
+    }
+
+    function closeToolSheets(keepBackdrop = false) {
+      document.getElementById('sleepSheet').classList.remove('open');
+      document.getElementById('eqSheet').classList.remove('open');
+      if (!keepBackdrop) {
+        document.getElementById('toolSheetBackdrop').classList.remove('open');
+      }
+    }
+
+    function clearSleepInterval() {
+      if (sleepState.intervalId) {
+        clearInterval(sleepState.intervalId);
+        sleepState.intervalId = null;
+      }
+    }
+
+    function restoreVolumeAfterSleep() {
+      if (sleepState.fading) {
+        sleepState.fading = false;
+        audio.volume = state.muted ? 0 : state.volume;
+      }
+    }
+
+    function startSleepTimer(minutes) {
+      const mins = Math.max(1, Math.min(360, Math.round(Number(minutes))));
+      if (!Number.isFinite(mins)) return;
+      clearSleepInterval();
+      restoreVolumeAfterSleep();
+
+      sleepState.mode = 'countdown';
+      sleepState.endTime = Date.now() + mins * 60 * 1000;
+      sleepState.presetKey = String(mins);
+      sleepState.intervalId = setInterval(tickSleepTimer, 500);
+
+      syncSleepUI();
+      showToast(`Sleep timer set for ${mins} min`);
+    }
+
+    function startSleepEndOfTrack() {
+      clearSleepInterval();
+      restoreVolumeAfterSleep();
+      sleepState.mode = 'track';
+      sleepState.endTime = 0;
+      sleepState.presetKey = 'track';
+
+      syncSleepUI();
+      showToast('Music will stop after this track');
+    }
+
+    function addSleepMinutes(extraMins) {
+      if (sleepState.mode !== 'countdown') return;
+      sleepState.endTime += extraMins * 60 * 1000;
+      restoreVolumeAfterSleep();
+      syncSleepUI();
+      showToast(`Added +${extraMins} min to sleep timer`);
+    }
+
+    function applyCustomSleep() {
+      const input = document.getElementById('customSleepInput');
+      const mins = parseInt(input.value, 10);
+      if (!Number.isFinite(mins) || mins < 1 || mins > 360) {
+        showToast('Enter between 1 and 360 minutes');
+        return;
+      }
+      input.value = '';
+      startSleepTimer(mins);
+    }
+
+    function cancelSleepTimer() {
+      clearSleepInterval();
+      restoreVolumeAfterSleep();
+      sleepState.mode = null;
+      sleepState.endTime = 0;
+      sleepState.presetKey = null;
+      syncSleepUI();
+      showToast('Sleep timer cancelled');
+    }
+
+    function finishSleepTimer(msg) {
+      clearSleepInterval();
+      sleepState.mode = null;
+      sleepState.endTime = 0;
+      sleepState.presetKey = null;
+      audio.pause();
+      sleepState.fading = false;
+      audio.volume = state.muted ? 0 : state.volume;
+      syncSleepUI();
+      showToast(msg || 'Sleep timer ended — paused');
+    }
+
+    function tickSleepTimer() {
+      if (sleepState.mode !== 'countdown') return;
+      const remainingMs = sleepState.endTime - Date.now();
+
+      if (remainingMs <= 0) {
+        finishSleepTimer('Sleep timer ended — paused');
+        return;
+      }
+
+      // Smooth 10-second volume fade-out before pausing
+      if (remainingMs <= 10000 && !audio.paused && !state.muted) {
+        sleepState.fading = true;
+        const factor = Math.max(0.02, remainingMs / 10000);
+        audio.volume = Math.max(0, Math.min(1, state.volume * factor));
+      }
+
+      syncSleepUI();
+    }
+
+    function syncSleepUI() {
+      const active = sleepState.mode !== null;
+      const banner = document.getElementById('sleepActiveBanner');
+      const big = document.getElementById('sleepCountdownBig');
+      const sub = document.getElementById('sleepCountdownSub');
+      const plus5 = document.getElementById('sleepPlus5Btn');
+      const npBtn = document.getElementById('npSleepBtn');
+      const npTxt = document.getElementById('npSleepText');
+      const deskBtn = document.getElementById('deskSleepBtn');
+
+      banner.classList.toggle('visible', active);
+      npBtn.classList.toggle('gold', active);
+      deskBtn.classList.toggle('active', active);
+
+      document.querySelectorAll('[data-sleep-min]').forEach((el) => {
+        el.classList.toggle('active', active && el.dataset.sleepMin === sleepState.presetKey);
+      });
+
+      if (!active) {
+        npTxt.textContent = 'Sleep';
+        deskBtn.title = 'Sleep Timer';
+        return;
+      }
+
+      if (sleepState.mode === 'track') {
+        big.textContent = 'End of Track';
+        sub.textContent = 'Pauses when current song finishes';
+        plus5.style.display = 'none';
+        npTxt.textContent = 'End';
+        deskBtn.title = 'Sleep Timer: End of Track';
+      } else {
+        const secs = Math.max(0, Math.ceil((sleepState.endTime - Date.now()) / 1000));
+        const formatted = formatTime(secs);
+        big.textContent = formatted;
+        sub.textContent = secs <= 10 ? 'Fading out volume...' : 'Fades out smoothly before pausing';
+        plus5.style.display = 'inline-flex';
+        npTxt.textContent = formatted;
+        deskBtn.title = `Sleep Timer: ${formatted}`;
+      }
+    }
+
+    /* =========================================================
+       CUSTOM BASS PUSHER & 3-BAND EQ (WEB AUDIO API + LIMITER)
+       ========================================================= */
+    const EQ_PRESETS = {
+      flat:  { bass: 0,    mid: 0,    treble: 0   },
+      club:  { bass: 7.5,  mid: 1,    treble: 2.5 },
+      sub:   { bass: 12,   mid: -1,   treble: 1   },
+      party: { bass: 10,   mid: 2,    treble: 3.5 },
+      vocal: { bass: 2,    mid: 3.5,  treble: 3   }
+    };
+
+    const eqState = Object.assign(
+      { enabled: false, preset: 'club', bass: 7.5, mid: 1, treble: 2.5 },
+      loadJSON(STORAGE_KEYS.eq, {})
+    );
+
+    const webAudio = {
+      ctx: null,
+      source: null,
+      bassFilter: null,
+      subPunchFilter: null,
+      midFilter: null,
+      trebleFilter: null,
+      preGain: null,
+      limiter: null,
+      ready: false,
+      failed: false
+    };
+
+    function initWebAudioGraph() {
+      if (webAudio.ready || webAudio.failed) return webAudio.ready;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        webAudio.failed = true;
+        showToast('Equalizer not supported on this browser');
+        return false;
+      }
+
+      try {
+        const ctx = new AudioCtx();
+        const source = ctx.createMediaElementSource(audio);
+
+        const bassFilter = ctx.createBiquadFilter();
+        bassFilter.type = 'lowshelf';
+        bassFilter.frequency.value = 65;
+
+        const subPunchFilter = ctx.createBiquadFilter();
+        subPunchFilter.type = 'peaking';
+        subPunchFilter.frequency.value = 110;
+        subPunchFilter.Q.value = 1.1;
+
+        const midFilter = ctx.createBiquadFilter();
+        midFilter.type = 'peaking';
+        midFilter.frequency.value = 1000;
+        midFilter.Q.value = 1.0;
+
+        const trebleFilter = ctx.createBiquadFilter();
+        trebleFilter.type = 'highshelf';
+        trebleFilter.frequency.value = 8000;
+
+        const preGain = ctx.createGain();
+        preGain.gain.value = 1.0;
+
+        const limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.value = -4;
+        limiter.knee.value = 12;
+        limiter.ratio.value = 6;
+        limiter.attack.value = 0.004;
+        limiter.release.value = 0.15;
+
+        source.connect(bassFilter);
+        bassFilter.connect(subPunchFilter);
+        subPunchFilter.connect(midFilter);
+        midFilter.connect(trebleFilter);
+        trebleFilter.connect(preGain);
+        preGain.connect(limiter);
+        limiter.connect(ctx.destination);
+
+        webAudio.ctx = ctx;
+        webAudio.source = source;
+        webAudio.bassFilter = bassFilter;
+        webAudio.subPunchFilter = subPunchFilter;
+        webAudio.midFilter = midFilter;
+        webAudio.trebleFilter = trebleFilter;
+        webAudio.preGain = preGain;
+        webAudio.limiter = limiter;
+        webAudio.ready = true;
+        return true;
+      } catch (err) {
+        console.warn('Web Audio init failed:', err);
+        webAudio.failed = true;
+        return false;
+      }
+    }
+
+    function applyEqToAudioGraph() {
+      if (!webAudio.ready || !webAudio.ctx) return;
+      const now = webAudio.ctx.currentTime;
+      if (webAudio.ctx.state === 'suspended') {
+        webAudio.ctx.resume().catch(() => {});
+      }
+
+      if (!eqState.enabled) {
+        webAudio.bassFilter.gain.setTargetAtTime(0, now, 0.02);
+        webAudio.subPunchFilter.gain.setTargetAtTime(0, now, 0.02);
+        webAudio.midFilter.gain.setTargetAtTime(0, now, 0.02);
+        webAudio.trebleFilter.gain.setTargetAtTime(0, now, 0.02);
+        webAudio.preGain.gain.setTargetAtTime(1.0, now, 0.02);
+        return;
+      }
+
+      const bass = Number(eqState.bass) || 0;
+      const mid = Number(eqState.mid) || 0;
+      const treble = Number(eqState.treble) || 0;
+      const punch = bass * 0.28;
+      // Gentle headroom trim when bass is pushed high so output stays clean & punchy
+      const headroom = bass > 4 ? Math.max(0.76, 1 - (bass - 4) * 0.022) : 1.0;
+
+      webAudio.bassFilter.gain.setTargetAtTime(bass, now, 0.02);
+      webAudio.subPunchFilter.gain.setTargetAtTime(punch, now, 0.02);
+      webAudio.midFilter.gain.setTargetAtTime(mid, now, 0.02);
+      webAudio.trebleFilter.gain.setTargetAtTime(treble, now, 0.02);
+      webAudio.preGain.gain.setTargetAtTime(headroom, now, 0.02);
+    }
+
+    function ensureEqReadyOnPlay() {
+      if (!eqState.enabled) return;
+      if (initWebAudioGraph()) {
+        applyEqToAudioGraph();
+      }
+    }
+
+    function toggleEqEnabled(checked) {
+      eqState.enabled = Boolean(checked);
+      saveJSON(STORAGE_KEYS.eq, eqState);
+      if (eqState.enabled) {
+        if (initWebAudioGraph()) {
+          applyEqToAudioGraph();
+        }
+        showToast('Bass Pusher & EQ enabled');
+      } else {
+        applyEqToAudioGraph();
+        showToast('Bass Pusher & EQ off');
+      }
+      syncEqUI();
+    }
+
+    function applyEqPreset(name) {
+      const p = EQ_PRESETS[name];
+      if (!p) return;
+      eqState.preset = name;
+      eqState.bass = p.bass;
+      eqState.mid = p.mid;
+      eqState.treble = p.treble;
+      if (name !== 'flat' && !eqState.enabled) {
+        eqState.enabled = true;
+        initWebAudioGraph();
+      }
+      saveJSON(STORAGE_KEYS.eq, eqState);
+      applyEqToAudioGraph();
+      syncEqUI();
+    }
+
+    function onEqSliderInput(band, rawVal) {
+      const val = Number(rawVal);
+      eqState[band] = val;
+      eqState.preset = 'custom';
+      if (!eqState.enabled) {
+        eqState.enabled = true;
+        initWebAudioGraph();
+      }
+      saveJSON(STORAGE_KEYS.eq, eqState);
+      applyEqToAudioGraph();
+      syncEqUI();
+    }
+
+    function formatDb(val) {
+      const n = Number(val) || 0;
+      const sign = n > 0 ? '+' : '';
+      return `${sign}${n.toFixed(1)} dB`;
+    }
+
+    function syncEqUI() {
+      const toggle = document.getElementById('eqEnableToggle');
+      const box = document.getElementById('eqSlidersBox');
+      const bSlider = document.getElementById('eqBassSlider');
+      const mSlider = document.getElementById('eqMidSlider');
+      const tSlider = document.getElementById('eqTrebleSlider');
+
+      toggle.checked = eqState.enabled;
+      box.classList.toggle('disabled', !eqState.enabled);
+
+      bSlider.value = eqState.bass;
+      bSlider.style.setProperty('--val', `${(eqState.bass / 14) * 100}%`);
+      document.getElementById('eqBassVal').textContent = formatDb(eqState.bass);
+
+      mSlider.value = eqState.mid;
+      mSlider.style.setProperty('--val', `${((eqState.mid + 6) / 12) * 100}%`);
+      document.getElementById('eqMidVal').textContent = formatDb(eqState.mid);
+
+      tSlider.value = eqState.treble;
+      tSlider.style.setProperty('--val', `${((eqState.treble + 6) / 12) * 100}%`);
+      document.getElementById('eqTrebleVal').textContent = formatDb(eqState.treble);
+
+      document.querySelectorAll('[data-eq-preset]').forEach((el) => {
+        el.classList.toggle('active', eqState.enabled && el.dataset.eqPreset === eqState.preset);
+      });
+
+      const npBtn = document.getElementById('npEqBtn');
+      const npTxt = document.getElementById('npEqText');
+      const deskBtn = document.getElementById('deskEqBtn');
+
+      npBtn.classList.toggle('gold', eqState.enabled);
+      deskBtn.classList.toggle('active', eqState.enabled);
+      npTxt.textContent = eqState.enabled ? (eqState.bass > 0 ? `+${eqState.bass}dB` : 'EQ On') : 'Bass EQ';
+      deskBtn.title = eqState.enabled ? `Bass Pusher ON (${formatDb(eqState.bass)})` : 'Bass Pusher & EQ';
+    }
 
     /* =========================================================
        INIT, SPLASH EXIT & SERVICE WORKER
@@ -4563,6 +5447,8 @@
       audio.volume = state.volume;
       syncVolumeUI();
       syncControlStates();
+      syncSleepUI();
+      syncEqUI();
       updateOnlineStatus();
 
       await registerSW();
