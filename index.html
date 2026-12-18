@@ -76,6 +76,9 @@
     }
 
     html, body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
       height: 100%;
       background: var(--bg-base);
       color: var(--text-primary);
@@ -384,8 +387,8 @@
       grid-template-areas:
         "sidebar main"
         "player player";
-      height: 100vh;
-      height: 100dvh;
+      width: 100%;
+      height: 100%;
       gap: 8px;
       padding: 8px 8px 0 8px;
       background: var(--bg-base);
@@ -678,15 +681,160 @@
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
       background: var(--bg-glass);
       border: 1px solid var(--border-hairline);
       color: var(--text-secondary);
       backdrop-filter: blur(12px);
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .settings-trigger-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--text-primary);
+      background: rgba(44, 40, 48, 0.58);
+      border: 1px solid var(--border-hairline);
+      backdrop-filter: blur(12px);
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .settings-trigger-btn:hover {
+      background: rgba(107, 88, 124, 0.35);
+      border-color: var(--border-purple);
+    }
+
+    .settings-trigger-btn.has-active::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .np-settings-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .np-settings-btn.has-active::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .settings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .settings-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: rgba(44, 40, 48, 0.52);
+      border: 1px solid var(--border-hairline);
+      text-align: left;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .settings-row:hover {
+      background: rgba(107, 88, 124, 0.25);
+      border-color: var(--border-purple);
+    }
+
+    .settings-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .settings-row-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(107, 88, 124, 0.22);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .settings-row-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .settings-row-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .settings-row-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .settings-row-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settings-row-badge.gold {
+      color: var(--gold);
+    }
+
+    .settings-storage-box {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: rgba(11, 9, 14, 0.5);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .status-pill.gold {
@@ -1612,10 +1760,12 @@
        ========================================================= */
     .np-sheet {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       width: 100%;
       height: 100%;
-      height: 100dvh;
       z-index: 80;
       background: var(--bg-base);
       display: flex;
@@ -1667,7 +1817,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(8px + var(--safe-top)) 22px calc(10px + var(--safe-bottom)) 22px;
+      padding: calc(10px + var(--safe-top)) 24px calc(24px + var(--safe-bottom)) 24px;
     }
 
     .np-drag-handle {
@@ -1724,7 +1874,7 @@
     }
 
     .np-visual-frame {
-      width: min(100%, 364px, 46dvh);
+      width: min(100%, 368px, 47vh);
       aspect-ratio: 1 / 1;
       border-radius: 18px;
       overflow: hidden;
@@ -1867,8 +2017,8 @@
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      padding-bottom: 0;
+      gap: 20px;
+      padding-bottom: 4px;
     }
 
     .np-info-row {
@@ -2759,9 +2909,14 @@
           <span class="topbar-title" id="topbarTitle"></span>
         </div>
         <div class="topbar-right">
-          <span class="status-pill gold" id="offlinePill" style="display:none;">Offline</span>
-          <span class="status-pill gold" id="cachedPill" style="display:none;">0 Offline</span>
+          <span class="status-pill gold" id="statusPill" style="display:none;">Offline</span>
           <button class="topbar-mini-play" id="topbarMiniPlay" onclick="handleTopbarPlay()" aria-label="Play Playlist"></button>
+          <button class="settings-trigger-btn" id="topbarSettingsBtn" onclick="openSettingsSheet()" title="Settings & Audio" aria-label="Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
         </div>
       </header>
 
@@ -2938,14 +3093,10 @@
           <div class="np-top-label">Playing from playlist</div>
           <div class="np-top-playlist" id="npPlaylistName">—</div>
         </div>
-        <button class="icon-action-btn" onclick="toggleQueue(true)" aria-label="Queue">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="8" y1="6" x2="21" y2="6"></line>
-            <line x1="8" y1="12" x2="21" y2="12"></line>
-            <line x1="8" y1="18" x2="21" y2="18"></line>
-            <line x1="3" y1="6" x2="3.01" y2="6"></line>
-            <line x1="3" y1="12" x2="3.01" y2="12"></line>
-            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+        <button class="np-settings-btn" id="npSettingsBtn" onclick="openSettingsSheet()" title="Settings & Audio" aria-label="Settings">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </button>
       </div>
@@ -2982,7 +3133,6 @@
             <div class="np-artist" id="npArtist">—</div>
           </div>
           <div class="np-actions-inline">
-            <button class="icon-action-btn" id="npOfflineBtn" onclick="toggleOfflineCurrent()" title="Download / Remove Offline" aria-label="Offline toggle"></button>
             <button class="icon-action-btn" id="npLikeBtn" onclick="toggleLikeCurrent()" title="Like" aria-label="Like">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -3036,51 +3186,6 @@
             </svg>
           </button>
         </div>
-
-        <div class="np-bottom-bar">
-          <button class="np-util-btn" id="npEqBtn" onclick="openEqSheet()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="4" y1="21" x2="4" y2="14"></line>
-              <line x1="4" y1="10" x2="4" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12" y2="3"></line>
-              <line x1="20" y1="21" x2="20" y2="16"></line>
-              <line x1="20" y1="12" x2="20" y2="3"></line>
-              <line x1="1" y1="14" x2="7" y2="14"></line>
-              <line x1="9" y1="8" x2="15" y2="8"></line>
-              <line x1="17" y1="16" x2="23" y2="16"></line>
-            </svg>
-            <span id="npEqText">Bass EQ</span>
-          </button>
-
-          <button class="np-util-btn" id="npSleepBtn" onclick="openSleepSheet()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <span id="npSleepText">Sleep</span>
-          </button>
-
-          <button class="np-util-btn" id="npOfflineStatusBtn" onclick="toggleOfflineCurrent()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span id="npOfflineStatusText">Save</span>
-          </button>
-
-          <button class="np-util-btn" onclick="toggleQueue(true)">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="8" y1="6" x2="21" y2="6"></line>
-              <line x1="8" y1="12" x2="21" y2="12"></line>
-              <line x1="8" y1="18" x2="21" y2="18"></line>
-              <line x1="3" y1="6" x2="3.01" y2="6"></line>
-              <line x1="3" y1="12" x2="3.01" y2="12"></line>
-              <line x1="3" y1="18" x2="3.01" y2="18"></line>
-            </svg>
-            <span>Up Next</span>
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -3102,6 +3207,116 @@
 
   <!-- ==================== SLEEP TIMER & BASS EQ SHEETS ==================== -->
   <div class="sheet-backdrop" id="toolSheetBackdrop" onclick="closeToolSheets()"></div>
+
+  <section class="tool-sheet" id="settingsSheet" aria-label="Settings and Audio Controls">
+    <div class="tool-sheet-handle"></div>
+    <div class="tool-sheet-header">
+      <div>
+        <div class="tool-sheet-title">Settings &amp; Audio</div>
+        <div class="tool-sheet-sub">Sound, timer, queue &amp; offline downloads</div>
+      </div>
+      <button class="icon-action-btn" onclick="closeToolSheets()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="settings-list">
+      <button class="settings-row" onclick="openEqSheet()">
+        <div class="settings-row-left">
+          <div class="settings-row-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+          </div>
+          <div class="settings-row-text">
+            <div class="settings-row-title">Bass Pusher &amp; EQ</div>
+            <div class="settings-row-sub">Sub-bass boost, presets &amp; limiter</div>
+          </div>
+        </div>
+        <span class="settings-row-badge" id="setEqBadge">Off</span>
+      </button>
+
+      <button class="settings-row" onclick="openSleepSheet()">
+        <div class="settings-row-left">
+          <div class="settings-row-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+          <div class="settings-row-text">
+            <div class="settings-row-title">Sleep Timer</div>
+            <div class="settings-row-sub">Auto fade-out &amp; pause</div>
+          </div>
+        </div>
+        <span class="settings-row-badge" id="setSleepBadge">Off</span>
+      </button>
+
+      <button class="settings-row" id="setSaveTrackRow" onclick="toggleOfflineCurrent()">
+        <div class="settings-row-left">
+          <div class="settings-row-icon" id="setSaveIcon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </div>
+          <div class="settings-row-text">
+            <div class="settings-row-title" id="setSaveTitle">Save Current Song</div>
+            <div class="settings-row-sub" id="setSaveSub">Download this track for offline play</div>
+          </div>
+        </div>
+        <span class="settings-row-badge" id="setSaveBadge">Save</span>
+      </button>
+
+      <button class="settings-row" onclick="closeToolSheets(); toggleQueue(true);">
+        <div class="settings-row-left">
+          <div class="settings-row-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+          </div>
+          <div class="settings-row-text">
+            <div class="settings-row-title">Up Next Queue</div>
+            <div class="settings-row-sub">See upcoming tracks in queue</div>
+          </div>
+        </div>
+        <span class="settings-row-badge" id="setQueueBadge">Open</span>
+      </button>
+
+      <button class="settings-row" onclick="toggleVizMode(); syncSettingsSheetUI();">
+        <div class="settings-row-left">
+          <div class="settings-row-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="10" width="3" height="10" rx="1.5"></rect>
+              <rect x="8.5" y="4" width="3" height="16" rx="1.5"></rect>
+              <rect x="14" y="7" width="3" height="13" rx="1.5"></rect>
+              <rect x="19.5" y="12" width="3" height="8" rx="1.5"></rect>
+            </svg>
+          </div>
+          <div class="settings-row-text">
+            <div class="settings-row-title">Player Visual</div>
+            <div class="settings-row-sub">Switch between Cover Art &amp; Sound Wave</div>
+          </div>
+        </div>
+        <span class="settings-row-badge" id="setVizBadge">Cover</span>
+      </button>
+    </div>
+
+    <div class="settings-storage-box">
+      <div style="min-width:0; flex:1;">
+        <div style="font-size:13px; font-weight:700;">Offline Downloads</div>
+        <div style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;" id="setStorageText">0 tracks (0 MB) stored on device</div>
+      </div>
+      <button class="pill-btn danger" id="setClearDownloadsBtn" onclick="closeToolSheets(); confirmClearAllOffline();" style="height:32px; padding:0 12px; display:none;">Clear All</button>
+    </div>
+  </section>
 
   <section class="tool-sheet" id="sleepSheet" aria-label="Sleep Timer">
     <div class="tool-sheet-handle"></div>
@@ -3229,7 +3444,7 @@
        ========================================================= */
     const APP_NAME = 'AURIO';
     const ICON_FALLBACK = './assets/icon-dark-512.png';
-    const APP_CACHE = 'aurio-app-shell-v5';
+    const APP_CACHE = 'aurio-app-shell-v6';
     const AUDIO_CACHE = 'aurio-offline-tracks-v1';
 
     const STORAGE_KEYS = {
@@ -3569,22 +3784,26 @@
 
     function updateOfflineBadges() {
       const { count, totalMB } = getGlobalOfflineStats();
-      const pill = document.getElementById('cachedPill');
+      const pill = document.getElementById('statusPill');
       const sidebarText = document.getElementById('sidebarStorageText');
       const sidebarClear = document.getElementById('sidebarClearBtn');
       const isDownloading = Boolean(state.activePlaylistDownload) || state.downloadingIds.size > 0;
 
-      pill.classList.toggle('pulsing', isDownloading);
-
-      if (isDownloading && state.activePlaylistDownload) {
-        const dl = state.activePlaylistDownload;
-        pill.style.display = 'inline-flex';
-        pill.textContent = `Saving ${dl.done}/${dl.total}`;
-      } else if (count > 0) {
-        pill.style.display = 'inline-flex';
-        pill.textContent = `${count} Offline`;
-      } else {
-        pill.style.display = 'none';
+      if (pill) {
+        pill.classList.toggle('pulsing', isDownloading);
+        if (isDownloading && state.activePlaylistDownload) {
+          const dl = state.activePlaylistDownload;
+          pill.style.display = 'inline-flex';
+          pill.textContent = `Saving ${dl.done}/${dl.total}`;
+        } else if (isDownloading) {
+          pill.style.display = 'inline-flex';
+          pill.textContent = 'Saving...';
+        } else if (!navigator.onLine) {
+          pill.style.display = 'inline-flex';
+          pill.textContent = 'Offline';
+        } else {
+          pill.style.display = 'none';
+        }
       }
 
       if (count > 0) {
@@ -3594,6 +3813,7 @@
         sidebarText.textContent = '0 MB';
         sidebarClear.style.display = 'none';
       }
+      if (typeof syncSettingsSheetUI === 'function') syncSettingsSheetUI();
     }
 
     async function cacheImageSilent(relativePath) {
@@ -4160,35 +4380,8 @@
         btn.innerHTML = liked ? ICONS.heartSolid(size) : ICONS.heartOutline(size);
       });
 
-      const npOff = document.getElementById('npOfflineBtn');
-      const npOffStatusBtn = document.getElementById('npOfflineStatusBtn');
-      const npOffStatusText = document.getElementById('npOfflineStatusText');
-
-      if (!track) {
-        npOff.innerHTML = ICONS.download(20);
-        npOff.className = 'icon-action-btn';
-        npOffStatusBtn.classList.remove('gold');
-        npOffStatusText.textContent = 'Save';
-      } else if (state.downloadingIds.has(track.id)) {
-        npOff.innerHTML = ICONS.spinner(20);
-        npOff.className = 'icon-action-btn spinning';
-        npOffStatusBtn.classList.add('gold');
-        npOffStatusText.textContent = 'Saving';
-      } else if (state.cachedUrls.has(track.url)) {
-        npOff.innerHTML = ICONS.checkCircle(20);
-        npOff.className = 'icon-action-btn cached';
-        npOff.title = 'Downloaded — tap to remove from device';
-        npOffStatusBtn.classList.add('gold');
-        npOffStatusText.textContent = 'Saved';
-      } else {
-        npOff.innerHTML = ICONS.download(20);
-        npOff.className = 'icon-action-btn';
-        npOff.title = 'Download track for offline listening';
-        npOffStatusBtn.classList.remove('gold');
-        npOffStatusText.textContent = 'Save';
-      }
-
       syncNowPlayingMicroStatus();
+      if (typeof syncSettingsSheetUI === 'function') syncSettingsSheetUI();
     }
 
     function updateNowPlayingBackdrop(track) {
@@ -5128,7 +5321,7 @@
     });
 
     function updateOnlineStatus() {
-      document.getElementById('offlinePill').style.display = navigator.onLine ? 'none' : 'inline-flex';
+      updateOfflineBadges();
     }
 
     window.addEventListener('online', () => {
@@ -5152,6 +5345,13 @@
       fading: false
     };
 
+    function openSettingsSheet() {
+      closeToolSheets(true);
+      syncSettingsSheetUI();
+      document.getElementById('toolSheetBackdrop').classList.add('open');
+      document.getElementById('settingsSheet').classList.add('open');
+    }
+
     function openSleepSheet() {
       closeToolSheets(true);
       document.getElementById('toolSheetBackdrop').classList.add('open');
@@ -5167,11 +5367,87 @@
     }
 
     function closeToolSheets(keepBackdrop = false) {
+      document.getElementById('settingsSheet').classList.remove('open');
       document.getElementById('sleepSheet').classList.remove('open');
       document.getElementById('eqSheet').classList.remove('open');
       if (!keepBackdrop) {
         document.getElementById('toolSheetBackdrop').classList.remove('open');
       }
+    }
+
+    function syncSettingsIndicators() {
+      const hasActive = eqState.enabled || sleepState.mode !== null;
+      const topBtn = document.getElementById('topbarSettingsBtn');
+      const npBtn = document.getElementById('npSettingsBtn');
+      if (topBtn) topBtn.classList.toggle('has-active', hasActive);
+      if (npBtn) npBtn.classList.toggle('has-active', hasActive);
+    }
+
+    function syncSettingsSheetUI() {
+      syncSettingsIndicators();
+
+      // 1. Bass EQ badge
+      const eqBadge = document.getElementById('setEqBadge');
+      if (eqBadge) {
+        eqBadge.classList.toggle('gold', eqState.enabled);
+        eqBadge.textContent = eqState.enabled ? (eqState.bass > 0 ? `+${eqState.bass} dB` : 'On') : 'Off';
+      }
+
+      // 2. Sleep badge
+      const sleepBadge = document.getElementById('setSleepBadge');
+      if (sleepBadge) {
+        const sActive = sleepState.mode !== null;
+        sleepBadge.classList.toggle('gold', sActive);
+        if (!sActive) sleepBadge.textContent = 'Off';
+        else if (sleepState.mode === 'track') sleepBadge.textContent = 'End of Track';
+        else sleepBadge.textContent = formatTime(Math.max(0, Math.ceil((sleepState.endTime - Date.now()) / 1000)));
+      }
+
+      // 3. Save current song row
+      const saveRow = document.getElementById('setSaveTrackRow');
+      const saveTitle = document.getElementById('setSaveTitle');
+      const saveSub = document.getElementById('setSaveSub');
+      const saveBadge = document.getElementById('setSaveBadge');
+      const track = state.currentTrackId ? state.allTracksMap.get(state.currentTrackId) : null;
+      if (saveRow && saveTitle && saveSub && saveBadge) {
+        if (!track) {
+          saveRow.style.display = 'none';
+        } else {
+          saveRow.style.display = 'flex';
+          saveSub.textContent = track.title;
+          if (state.downloadingIds.has(track.id)) {
+            saveTitle.textContent = 'Saving Track...';
+            saveBadge.classList.add('gold');
+            saveBadge.textContent = 'Saving';
+          } else if (state.cachedUrls.has(track.url)) {
+            saveTitle.textContent = 'Saved on Device';
+            saveBadge.classList.add('gold');
+            saveBadge.textContent = 'Remove';
+          } else {
+            saveTitle.textContent = 'Save Current Song';
+            saveBadge.classList.remove('gold');
+            saveBadge.textContent = 'Save';
+          }
+        }
+      }
+
+      // 4. Visualizer badge
+      const vizBadge = document.getElementById('setVizBadge');
+      if (vizBadge && typeof vizState !== 'undefined') {
+        vizBadge.classList.toggle('gold', vizState.active);
+        vizBadge.textContent = vizState.active ? 'Sound Wave' : 'Cover Art';
+      }
+
+      // 5. Storage readout
+      const { count, totalMB } = getGlobalOfflineStats();
+      const storageTxt = document.getElementById('setStorageText');
+      const clearBtn = document.getElementById('setClearDownloadsBtn');
+      if (storageTxt) {
+        storageTxt.textContent = count > 0
+          ? `${count} track${count === 1 ? '' : 's'} (${formatMB(totalMB)}) stored on device`
+          : 'No offline downloads stored yet';
+      }
+      if (clearBtn) clearBtn.style.display = count > 0 ? 'inline-flex' : 'none';
     }
 
     function clearSleepInterval() {
@@ -5280,39 +5556,32 @@
       const big = document.getElementById('sleepCountdownBig');
       const sub = document.getElementById('sleepCountdownSub');
       const plus5 = document.getElementById('sleepPlus5Btn');
-      const npBtn = document.getElementById('npSleepBtn');
-      const npTxt = document.getElementById('npSleepText');
       const deskBtn = document.getElementById('deskSleepBtn');
 
       banner.classList.toggle('visible', active);
-      npBtn.classList.toggle('gold', active);
-      deskBtn.classList.toggle('active', active);
+      if (deskBtn) deskBtn.classList.toggle('active', active);
 
       document.querySelectorAll('[data-sleep-min]').forEach((el) => {
         el.classList.toggle('active', active && el.dataset.sleepMin === sleepState.presetKey);
       });
 
       if (!active) {
-        npTxt.textContent = 'Sleep';
-        deskBtn.title = 'Sleep Timer';
-        return;
-      }
-
-      if (sleepState.mode === 'track') {
+        if (deskBtn) deskBtn.title = 'Sleep Timer';
+      } else if (sleepState.mode === 'track') {
         big.textContent = 'End of Track';
         sub.textContent = 'Pauses when current song finishes';
         plus5.style.display = 'none';
-        npTxt.textContent = 'End';
-        deskBtn.title = 'Sleep Timer: End of Track';
+        if (deskBtn) deskBtn.title = 'Sleep Timer: End of Track';
       } else {
         const secs = Math.max(0, Math.ceil((sleepState.endTime - Date.now()) / 1000));
         const formatted = formatTime(secs);
         big.textContent = formatted;
         sub.textContent = secs <= 10 ? 'Fading out volume...' : 'Fades out smoothly before pausing';
         plus5.style.display = 'inline-flex';
-        npTxt.textContent = formatted;
-        deskBtn.title = `Sleep Timer: ${formatted}`;
+        if (deskBtn) deskBtn.title = `Sleep Timer: ${formatted}`;
       }
+
+      syncSettingsSheetUI();
     }
 
     /* =========================================================
@@ -5534,14 +5803,12 @@
         el.classList.toggle('active', eqState.enabled && el.dataset.eqPreset === eqState.preset);
       });
 
-      const npBtn = document.getElementById('npEqBtn');
-      const npTxt = document.getElementById('npEqText');
       const deskBtn = document.getElementById('deskEqBtn');
-
-      npBtn.classList.toggle('gold', eqState.enabled);
-      deskBtn.classList.toggle('active', eqState.enabled);
-      npTxt.textContent = eqState.enabled ? (eqState.bass > 0 ? `+${eqState.bass}dB` : 'EQ On') : 'Bass EQ';
-      deskBtn.title = eqState.enabled ? `Bass Pusher ON (${formatDb(eqState.bass)})` : 'Bass Pusher & EQ';
+      if (deskBtn) {
+        deskBtn.classList.toggle('active', eqState.enabled);
+        deskBtn.title = eqState.enabled ? `Bass Pusher ON (${formatDb(eqState.bass)})` : 'Bass Pusher & EQ';
+      }
+      syncSettingsSheetUI();
     }
 
     /* =========================================================

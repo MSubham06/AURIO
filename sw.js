@@ -1,4 +1,4 @@
-const APP_CACHE = 'aurio-app-shell-v5';
+const APP_CACHE = 'aurio-app-shell-v6';
 const AUDIO_CACHE = 'aurio-offline-tracks-v1';
 
 const APP_SHELL = [
