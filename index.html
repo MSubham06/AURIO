@@ -1332,8 +1332,13 @@
       height: 36px;
       border-radius: 50%;
       color: var(--text-secondary);
-      margin: 0 auto;
+      margin: 0;
+      flex-shrink: 0;
       transition: color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .track-row .icon-action-btn {
+      margin: 0 auto;
     }
 
     .icon-action-btn:hover {
@@ -1608,6 +1613,9 @@
     .np-sheet {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
       z-index: 80;
       background: var(--bg-base);
       display: flex;
@@ -1616,7 +1624,7 @@
       transform: translateY(100%);
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
-      touch-action: pan-x;
+      touch-action: none;
     }
 
     .np-sheet.dragging {
@@ -1658,7 +1666,8 @@
       height: 100%;
       display: flex;
       flex-direction: column;
-      padding: calc(10px + var(--safe-top)) 24px calc(38px + var(--safe-bottom)) 24px;
+      justify-content: space-between;
+      padding: calc(8px + var(--safe-top)) 22px calc(10px + var(--safe-bottom)) 22px;
     }
 
     .np-drag-handle {
@@ -1706,35 +1715,160 @@
     .np-stage {
       flex: 1;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 0;
-      padding: 16px 0;
+      padding: 10px 0 14px 0;
+      position: relative;
+    }
+
+    .np-visual-frame {
+      width: min(100%, 364px, 46dvh);
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.09);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+      background: #14101A;
+    }
+
+    .np-visual-frame.is-paused {
+      transform: scale(0.94);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
     }
 
     .np-art-wrap {
-      width: min(100%, 336px, 42vh);
-      aspect-ratio: 1 / 1;
-      border-radius: 16px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      position: absolute;
+      inset: 0;
       display: grid;
       place-items: center;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
     }
 
-    .np-art-wrap.is-paused {
-      transform: scale(0.92);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    .np-visual-frame.viz-mode .np-art-wrap {
+      transform: translateY(-18%) scale(0.94);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Classic Sound Wave Bars Visualizer Layer */
+    .np-viz-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 85%, rgba(107, 88, 124, 0.34) 0%, rgba(18, 14, 24, 0.92) 70%),
+        linear-gradient(180deg, rgba(16, 13, 22, 0.95) 0%, rgba(11, 9, 14, 0.98) 100%);
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+      z-index: 3;
+    }
+
+    .np-visual-frame.viz-mode .np-viz-layer {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .np-viz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .np-viz-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .np-viz-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      animation: pillPulse 1.4s ease-in-out infinite;
+    }
+
+    .np-visual-frame.is-paused .np-viz-dot {
+      animation: none;
+      opacity: 0.45;
+      box-shadow: none;
+    }
+
+    .np-viz-canvas {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+
+    .np-viz-toggle-pill {
+      position: absolute;
+      right: 11px;
+      bottom: 11px;
+      z-index: 6;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(14, 11, 19, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 191, 76, 0.34);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 700;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .np-viz-toggle-pill:hover {
+      background: rgba(44, 40, 48, 0.9);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .np-visual-frame.viz-mode .np-viz-toggle-pill {
+      color: var(--gold);
+    }
+
+    .np-stage-hint {
+      margin-top: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      opacity: 0.85;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
     }
 
     .np-dock {
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      padding-bottom: 12px;
+      gap: 18px;
+      padding-bottom: 0;
     }
 
     .np-info-row {
@@ -1876,11 +2010,17 @@
     .queue-drawer.open { transform: translateX(0); }
 
     .queue-header {
-      padding: 16px 20px;
+      padding: 16px 18px 16px 20px;
       border-bottom: 1px solid var(--border-hairline);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .queue-header .icon-action-btn {
+      margin-left: auto;
+      margin-right: 0;
     }
 
     .queue-header h2 {
@@ -2811,7 +2951,28 @@
       </div>
 
       <div class="np-stage" id="npStage">
-        <div class="np-art-wrap shimmer-box is-paused" id="npCover"></div>
+        <div class="np-visual-frame is-paused" id="npVisualFrame">
+          <div class="np-art-wrap shimmer-box" id="npCover"></div>
+          <div class="np-viz-layer" id="npVizLayer" aria-label="Sound wave visualizer">
+            <div class="np-viz-header">
+              <span class="np-viz-badge"><span class="np-viz-dot"></span>Sound Wave</span>
+            </div>
+            <canvas class="np-viz-canvas" id="npVizCanvas"></canvas>
+          </div>
+          <button class="np-viz-toggle-pill" id="npVizToggleBtn" onclick="event.stopPropagation(); toggleVizMode()" title="Switch between Cover Art and Sound Wave">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="10" width="3" height="10" rx="1.5"></rect>
+              <rect x="8.5" y="4" width="3" height="16" rx="1.5"></rect>
+              <rect x="14" y="7" width="3" height="13" rx="1.5"></rect>
+              <rect x="19.5" y="12" width="3" height="8" rx="1.5"></rect>
+            </svg>
+            <span id="npVizToggleLabel">Wave</span>
+          </button>
+        </div>
+        <div class="np-stage-hint" id="npStageHint" onclick="toggleVizMode()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"></path></svg>
+          <span id="npStageHintText">Swipe up on art for Sound Wave</span>
+        </div>
       </div>
 
       <div class="np-dock">
@@ -3068,7 +3229,7 @@
        ========================================================= */
     const APP_NAME = 'AURIO';
     const ICON_FALLBACK = './assets/icon-dark-512.png';
-    const APP_CACHE = 'aurio-app-shell-v4';
+    const APP_CACHE = 'aurio-app-shell-v5';
     const AUDIO_CACHE = 'aurio-offline-tracks-v1';
 
     const STORAGE_KEYS = {
@@ -3977,7 +4138,7 @@
       document.getElementById('btnPlayPause').innerHTML = playing ? ICONS.pause(18) : ICONS.play(18);
       document.getElementById('miniPlayBtn').innerHTML = playing ? ICONS.pause(22) : ICONS.play(22);
       document.getElementById('npPlayBtn').innerHTML = playing ? ICONS.pause(26) : ICONS.play(26);
-      document.getElementById('npCover').classList.toggle('is-paused', !playing);
+      document.getElementById('npVisualFrame').classList.toggle('is-paused', !playing);
 
       document.querySelectorAll('.eq-bars').forEach((el) => el.classList.toggle('paused', !playing));
 
@@ -4268,14 +4429,19 @@
         openNowPlaying();
       });
 
-      // 2. Full-screen Now Playing sheet: swipe down to dismiss, swipe art left/right to skip
+      // 2. Full-screen Now Playing sheet:
+      //    - Swipe UP on #npStage -> toggle Cover Image <-> Sound Wave Bars
+      //    - Swipe DOWN -> dismiss sheet
+      //    - Swipe LEFT/RIGHT on #npStage -> next/prev track
       const sheet = document.getElementById('npSheet');
-      let sStartX = 0, sStartY = 0, sMode = null, sDeltaY = 0, sDeltaX = 0;
+      const vFrame = document.getElementById('npVisualFrame');
+      let sStartX = 0, sStartY = 0, sMode = null, sDeltaY = 0, sDeltaX = 0, startedOnStage = false;
 
       sheet.addEventListener('touchstart', (e) => {
         if (e.target.closest('input[type="range"]') || e.target.closest('button')) return;
         sStartX = e.touches[0].clientX;
         sStartY = e.touches[0].clientY;
+        startedOnStage = Boolean(e.target.closest('#npStage'));
         sMode = null;
         sDeltaY = 0;
         sDeltaX = 0;
@@ -4287,10 +4453,14 @@
         const dy = e.touches[0].clientY - sStartY;
 
         if (!sMode) {
-          if (Math.abs(dy) > 12 && dy > 0 && Math.abs(dy) > Math.abs(dx)) {
-            sMode = 'dismiss';
-            sheet.classList.add('dragging');
-          } else if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) && e.target.closest('#npStage')) {
+          if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+            if (dy < 0 && startedOnStage) {
+              sMode = 'vizToggle';
+            } else if (dy > 0) {
+              sMode = 'dismiss';
+              sheet.classList.add('dragging');
+            }
+          } else if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) && startedOnStage) {
             sMode = 'skip';
           }
         }
@@ -4298,6 +4468,10 @@
         if (sMode === 'dismiss') {
           sDeltaY = Math.max(0, dy);
           sheet.style.transform = `translateY(${sDeltaY}px)`;
+        } else if (sMode === 'vizToggle') {
+          sDeltaY = dy;
+          const lift = Math.max(-24, Math.min(0, dy * 0.25));
+          vFrame.style.transform = `translateY(${lift}px)`;
         } else if (sMode === 'skip') {
           sDeltaX = dx;
         }
@@ -4305,18 +4479,17 @@
 
       sheet.addEventListener('touchend', () => {
         sheet.classList.remove('dragging');
+        vFrame.style.transform = '';
         if (sMode === 'dismiss') {
-          if (sDeltaY > 110) {
-            sheet.style.transform = '';
-            closeNowPlaying();
-          } else {
-            sheet.style.transform = '';
-          }
+          sheet.style.transform = '';
+          if (sDeltaY > 110) closeNowPlaying();
+        } else if (sMode === 'vizToggle') {
+          if (sDeltaY < -36) toggleVizMode();
         } else if (sMode === 'skip' && Math.abs(sDeltaX) > 65) {
           if (sDeltaX < 0) playNext(false);
           else playPrev();
         }
-        sStartX = 0; sStartY = 0; sMode = null;
+        sStartX = 0; sStartY = 0; sMode = null; startedOnStage = false;
       });
     })();
 
@@ -4866,10 +5039,12 @@
     function openNowPlaying() {
       if (!state.currentTrackId) return;
       document.getElementById('npSheet').classList.add('open');
+      if (vizState.active) startVizLoop();
     }
 
     function closeNowPlaying() {
       document.getElementById('npSheet').classList.remove('open');
+      stopVizLoop();
     }
 
     function toggleQueue(open) {
@@ -5165,6 +5340,8 @@
       trebleFilter: null,
       preGain: null,
       limiter: null,
+      analyser: null,
+      freqData: null,
       ready: false,
       failed: false
     };
@@ -5210,13 +5387,20 @@
         limiter.attack.value = 0.004;
         limiter.release.value = 0.15;
 
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.78;
+        analyser.minDecibels = -85;
+        analyser.maxDecibels = -12;
+
         source.connect(bassFilter);
         bassFilter.connect(subPunchFilter);
         subPunchFilter.connect(midFilter);
         midFilter.connect(trebleFilter);
         trebleFilter.connect(preGain);
         preGain.connect(limiter);
-        limiter.connect(ctx.destination);
+        limiter.connect(analyser);
+        analyser.connect(ctx.destination);
 
         webAudio.ctx = ctx;
         webAudio.source = source;
@@ -5226,6 +5410,8 @@
         webAudio.trebleFilter = trebleFilter;
         webAudio.preGain = preGain;
         webAudio.limiter = limiter;
+        webAudio.analyser = analyser;
+        webAudio.freqData = new Uint8Array(analyser.frequencyBinCount);
         webAudio.ready = true;
         return true;
       } catch (err) {
@@ -5266,7 +5452,7 @@
     }
 
     function ensureEqReadyOnPlay() {
-      if (!eqState.enabled) return;
+      if (!eqState.enabled && !vizState.active) return;
       if (initWebAudioGraph()) {
         applyEqToAudioGraph();
       }
@@ -5356,6 +5542,217 @@
       deskBtn.classList.toggle('active', eqState.enabled);
       npTxt.textContent = eqState.enabled ? (eqState.bass > 0 ? `+${eqState.bass}dB` : 'EQ On') : 'Bass EQ';
       deskBtn.title = eqState.enabled ? `Bass Pusher ON (${formatDb(eqState.bass)})` : 'Bass Pusher & EQ';
+    }
+
+    /* =========================================================
+       CLASSIC SOUND WAVE BARS VISUALIZER (RETRO-PREMIUM SPECTRUM)
+       ========================================================= */
+    const VIZ_BAR_COUNT = 26;
+    const vizState = {
+      active: false,
+      rafId: null,
+      levels: new Float32Array(VIZ_BAR_COUNT),
+      peaks: new Float32Array(VIZ_BAR_COUNT),
+      peakHold: new Float32Array(VIZ_BAR_COUNT),
+      phase: 0
+    };
+
+    function toggleVizMode(forceActive = null) {
+      vizState.active = forceActive !== null ? Boolean(forceActive) : !vizState.active;
+      const frame = document.getElementById('npVisualFrame');
+      const label = document.getElementById('npVizToggleLabel');
+      const btn = document.getElementById('npVizToggleBtn');
+      const hintText = document.getElementById('npStageHintText');
+
+      frame.classList.toggle('viz-mode', vizState.active);
+
+      if (vizState.active) {
+        if (initWebAudioGraph()) {
+          applyEqToAudioGraph();
+        }
+        label.textContent = 'Cover';
+        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg><span id="npVizToggleLabel">Cover</span>`;
+        if (hintText) hintText.textContent = 'Swipe up to return to Cover Art';
+        startVizLoop();
+      } else {
+        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="10" width="3" height="10" rx="1.5"></rect><rect x="8.5" y="4" width="3" height="16" rx="1.5"></rect><rect x="14" y="7" width="3" height="13" rx="1.5"></rect><rect x="19.5" y="12" width="3" height="8" rx="1.5"></rect></svg><span id="npVizToggleLabel">Wave</span>`;
+        if (hintText) hintText.textContent = 'Swipe up on art for Sound Wave';
+        stopVizLoop();
+      }
+    }
+
+    function startVizLoop() {
+      if (vizState.rafId) return;
+      const tick = () => {
+        if (!vizState.active || !document.getElementById('npSheet').classList.contains('open')) {
+          vizState.rafId = null;
+          return;
+        }
+        drawSoundWaveFrame();
+        vizState.rafId = requestAnimationFrame(tick);
+      };
+      vizState.rafId = requestAnimationFrame(tick);
+    }
+
+    function stopVizLoop() {
+      if (vizState.rafId) {
+        cancelAnimationFrame(vizState.rafId);
+        vizState.rafId = null;
+      }
+    }
+
+    function drawSoundWaveFrame() {
+      const canvas = document.getElementById('npVizCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.round(rect.width * dpr);
+      const ch = Math.round(rect.height * dpr);
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw;
+        canvas.height = ch;
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Read live audio spectrum from AnalyserNode
+      let hasLiveSignal = false;
+      const targets = new Float32Array(VIZ_BAR_COUNT);
+
+      if (state.isPlaying && webAudio.ready && webAudio.analyser && webAudio.freqData) {
+        webAudio.analyser.getByteFrequencyData(webAudio.freqData);
+        const bins = webAudio.freqData;
+        const binCount = bins.length;
+        let energySum = 0;
+
+        // Logarithmic frequency mapping across 26 bars (sub-bass on left -> highs on right)
+        for (let i = 0; i < VIZ_BAR_COUNT; i++) {
+          const startBin = Math.floor(Math.pow(binCount * 0.72, i / VIZ_BAR_COUNT));
+          const endBin = Math.max(startBin + 1, Math.floor(Math.pow(binCount * 0.72, (i + 1) / VIZ_BAR_COUNT)));
+          let maxVal = 0;
+          for (let b = startBin; b < endBin && b < binCount; b++) {
+            if (bins[b] > maxVal) maxVal = bins[b];
+          }
+          energySum += maxVal;
+          // Boost highs slightly so vocal/hi-hat bars look balanced with bass
+          const tilt = 0.88 + (i / VIZ_BAR_COUNT) * 0.32;
+          targets[i] = Math.min(1, (maxVal / 255) * tilt);
+        }
+        hasLiveSignal = energySum > 12;
+      }
+
+      // Smooth beat-reactive fallback if playing while AudioContext is suspended
+      vizState.phase += state.isPlaying ? 0.14 : 0.03;
+      if (state.isPlaying && !hasLiveSignal) {
+        for (let i = 0; i < VIZ_BAR_COUNT; i++) {
+          const norm = i / (VIZ_BAR_COUNT - 1);
+          const arch = 0.55 + 0.45 * Math.sin(norm * Math.PI);
+          const w1 = Math.sin(vizState.phase * 1.6 + i * 0.48) * 0.28;
+          const w2 = Math.cos(vizState.phase * 2.9 - i * 0.85) * 0.18;
+          const kick = Math.pow(Math.max(0, Math.sin(vizState.phase * 1.15)), 4) * (1 - norm * 0.6) * 0.42;
+          targets[i] = Math.max(0.08, Math.min(0.95, (0.34 + w1 + w2 + kick) * arch));
+        }
+      } else if (!state.isPlaying) {
+        for (let i = 0; i < VIZ_BAR_COUNT; i++) {
+          targets[i] = 0.04;
+        }
+      }
+
+      // Layout geometry inside the square card
+      const padX = 18;
+      const topLimit = 52;
+      const baseY = H - 56;
+      const maxBarH = Math.max(60, baseY - topLimit);
+      const totalW = W - padX * 2;
+      const gap = 4;
+      const barW = Math.max(4, (totalW - gap * (VIZ_BAR_COUNT - 1)) / VIZ_BAR_COUNT);
+      const segH = 4.5;
+      const segGap = 2.5;
+      const segStep = segH + segGap;
+      const maxSegs = Math.floor(maxBarH / segStep);
+
+      // Subtle baseline glow
+      ctx.strokeStyle = 'rgba(243, 191, 76, 0.24)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padX, baseY + 1.5);
+      ctx.lineTo(W - padX, baseY + 1.5);
+      ctx.stroke();
+
+      for (let i = 0; i < VIZ_BAR_COUNT; i++) {
+        // Fast attack, smooth classic decay
+        const cur = vizState.levels[i];
+        const tgt = targets[i];
+        vizState.levels[i] = tgt > cur ? cur + (tgt - cur) * 0.55 : cur + (tgt - cur) * 0.18;
+
+        const level = vizState.levels[i];
+
+        // Classic floating peak-hold cap physics
+        if (level >= vizState.peaks[i]) {
+          vizState.peaks[i] = level;
+          vizState.peakHold[i] = 14;
+        } else if (vizState.peakHold[i] > 0) {
+          vizState.peakHold[i] -= 1;
+        } else {
+          vizState.peaks[i] = Math.max(level, vizState.peaks[i] - 0.018);
+        }
+
+        const x = padX + i * (barW + gap);
+        const litSegs = Math.max(1, Math.round(level * maxSegs));
+
+        // Draw segmented LED-style retro bars
+        for (let s = 0; s < litSegs; s++) {
+          const ratio = s / Math.max(1, maxSegs - 1);
+          const y = baseY - (s + 1) * segStep + segGap;
+
+          if (ratio < 0.38) {
+            ctx.fillStyle = '#6B587C';          // Dusty Purple base
+          } else if (ratio < 0.74) {
+            ctx.fillStyle = '#F3BF4C';          // Brushed Gold mid
+          } else {
+            ctx.fillStyle = '#FFF0BA';          // Bright Champagne peak
+          }
+
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(x, y, barW, segH, 1.5);
+          } else {
+            ctx.rect(x, y, barW, segH);
+          }
+          ctx.fill();
+        }
+
+        // Draw floating peak-hold cap
+        const peakSeg = Math.min(maxSegs, Math.round(vizState.peaks[i] * maxSegs));
+        if (peakSeg > litSegs) {
+          const capY = baseY - (peakSeg + 1) * segStep + segGap;
+          ctx.fillStyle = '#FAD97E';
+          ctx.shadowColor = 'rgba(243, 191, 76, 0.7)';
+          ctx.shadowBlur = 6;
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(x, capY, barW, 3, 1.5);
+          } else {
+            ctx.rect(x, capY, barW, 3);
+          }
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+
+        // Subtle reflection underneath baseline
+        const reflH = Math.min(18, level * 22);
+        const reflGrad = ctx.createLinearGradient(0, baseY + 3, 0, baseY + 3 + reflH);
+        reflGrad.addColorStop(0, 'rgba(107, 88, 124, 0.35)');
+        reflGrad.addColorStop(1, 'rgba(107, 88, 124, 0)');
+        ctx.fillStyle = reflGrad;
+        ctx.fillRect(x, baseY + 3, barW, reflH);
+      }
     }
 
     /* =========================================================
