@@ -66,6 +66,14 @@
       --mobile-mini-height: 64px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --app-height: 100vh;
+      --app-height: 100dvh;
+    }
+
+    @media (display-mode: standalone) {
+      :root {
+        --app-height: 100vh;
+      }
     }
 
     *, *::before, *::after {
@@ -77,23 +85,16 @@
 
     html {
       width: 100%;
-      height: 100%;
-      height: -webkit-fill-available;
+      height: var(--app-height);
       background: var(--bg-base);
+      overflow: hidden;
       overscroll-behavior: none;
     }
 
     body {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
+      position: relative;
       width: 100%;
-      min-height: 100%;
-      min-height: -webkit-fill-available;
-      min-height: 100lvh;
-      height: 100%;
+      height: var(--app-height);
       background: var(--bg-base);
       color: var(--text-primary);
       font-family: var(--font-body);
@@ -143,7 +144,10 @@
        ========================================================= */
     .splash-screen {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--app-height);
       z-index: 200;
       background: var(--bg-base);
       display: flex;
@@ -396,17 +400,17 @@
        APP SHELL (DESKTOP + AMBIENT BACKGROUND)
        ========================================================= */
     .app-shell {
-      position: fixed;
-      inset: 0;
+      position: relative;
       display: grid;
       grid-template-columns: 248px minmax(0, 1fr) 332px;
       grid-template-rows: minmax(0, 1fr);
       grid-template-areas: "sidebar main rightpanel";
       width: 100%;
-      height: 100%;
+      height: var(--app-height);
       gap: 8px;
       padding: 8px;
       background: var(--bg-base);
+      overflow: hidden;
     }
 
     @media (max-width: 1120px) and (min-width: 821px) {
@@ -2063,13 +2067,10 @@
     .np-sheet {
       position: fixed;
       top: 0;
-      right: 0;
-      bottom: 0;
       left: 0;
+      right: 0;
       width: 100%;
-      height: 100%;
-      min-height: 100lvh;
-      min-height: -webkit-fill-available;
+      height: var(--app-height);
       z-index: 80;
       background: var(--bg-base);
       display: flex;
@@ -2124,7 +2125,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(10px + var(--safe-top)) 24px calc(10px + var(--safe-bottom)) 24px;
+      padding: calc(10px + var(--safe-top)) 24px calc(18px + max(6px, calc(var(--safe-bottom) - 6px))) 24px;
     }
 
     .np-drag-handle {
@@ -2435,7 +2436,10 @@
        ========================================================= */
     .drawer-backdrop {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--app-height);
       background: rgba(5, 4, 8, 0.72);
       z-index: 90;
       opacity: 0;
@@ -2449,7 +2453,7 @@
       position: fixed;
       top: 0;
       right: 0;
-      bottom: 0;
+      height: var(--app-height);
       width: min(390px, 100vw);
       background: rgba(18, 15, 22, 0.96);
       backdrop-filter: blur(24px);
@@ -2571,7 +2575,10 @@
 
     .sheet-backdrop {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--app-height);
       background: rgba(5, 4, 8, 0.74);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -2589,24 +2596,24 @@
     .tool-sheet {
       position: fixed;
       left: 50%;
-      bottom: 0;
+      top: var(--app-height);
       width: min(440px, 100vw);
-      max-height: 86dvh;
+      max-height: calc(var(--app-height) * 0.86);
       overflow-y: auto;
       background: linear-gradient(180deg, rgba(38, 33, 46, 0.97) 0%, rgba(16, 13, 21, 0.99) 100%);
       border: 1px solid var(--border-purple);
       border-bottom: none;
       border-radius: 22px 22px 0 0;
-      padding: 12px 20px calc(24px + var(--safe-bottom)) 20px;
+      padding: 12px 20px calc(18px + max(8px, calc(var(--safe-bottom) - 6px))) 20px;
       z-index: 105;
       box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.72);
-      transform: translate(-50%, 105%);
+      transform: translate(-50%, 6%);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
 
     .tool-sheet.open {
-      transform: translate(-50%, 0);
+      transform: translate(-50%, -100%);
       pointer-events: auto;
     }
 
@@ -2865,15 +2872,16 @@
 
     @media (min-width: 821px) {
       .tool-sheet {
-        bottom: 50%;
+        top: 50%;
+        bottom: auto;
         border-bottom: 1px solid var(--border-purple);
         border-radius: 20px;
-        transform: translate(-50%, 60%) scale(0.96);
+        transform: translate(-50%, -44%) scale(0.96);
         opacity: 0;
         transition: transform 0.24s ease, opacity 0.22s ease;
       }
       .tool-sheet.open {
-        transform: translate(-50%, 50%) scale(1);
+        transform: translate(-50%, -50%) scale(1);
         opacity: 1;
       }
       .tool-sheet-handle { display: none; }
@@ -2884,7 +2892,10 @@
        ========================================================= */
     .modal-backdrop {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--app-height);
       background: rgba(5, 4, 8, 0.78);
       backdrop-filter: blur(8px);
       z-index: 110;
@@ -2984,17 +2995,19 @@
        ========================================================= */
     @media (max-width: 820px) {
       .app-shell {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr;
-        grid-template-areas: "main";
+        display: flex;
+        flex-direction: column;
         padding: 0;
         gap: 0;
+        height: var(--app-height);
       }
 
       .sidebar,
       .right-player-panel { display: none; }
 
       .main-area {
+        flex: 1;
+        min-height: 0;
         border-radius: 0;
         border: none;
       }
@@ -3002,11 +3015,11 @@
       .mobile-brand-mark { display: inline-flex; }
 
       .topbar {
-        padding: calc(12px + var(--safe-top)) 16px 11px 16px;
+        padding: calc(10px + var(--safe-top)) 16px 10px 16px;
       }
 
       .main-scroll {
-        padding: 0 16px calc(var(--mobile-nav-height) + var(--mobile-mini-height) + 34px + var(--safe-bottom)) 16px;
+        padding: 0 16px calc(var(--mobile-mini-height) + 26px) 16px;
       }
 
       .greeting { font-size: 24px; }
@@ -3057,15 +3070,15 @@
 
       .track-thumb { width: 48px; height: 48px; }
 
-      /* Floating Frosted Mini-Player (Swipe Left/Right to Skip) */
+      /* Floating Frosted Mini-Player (anchored cleanly 8px above bottom nav) */
       .mobile-mini-player {
         display: flex;
         align-items: center;
         gap: 10px;
-        position: fixed;
+        position: absolute;
         left: 10px;
         right: 10px;
-        bottom: calc(var(--mobile-nav-height) + 8px + var(--safe-bottom));
+        bottom: 8px;
         height: var(--mobile-mini-height);
         background: var(--bg-glass-strong);
         backdrop-filter: blur(24px);
@@ -3127,18 +3140,15 @@
         margin-top: 1px;
       }
 
-      /* Mobile Bottom Nav */
+      /* Mobile Bottom Nav (Flex child at the true physical bottom edge) */
       .mobile-bottom-nav {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        min-height: calc(56px + var(--safe-bottom));
-        padding-top: 6px;
-        padding-bottom: calc(4px + var(--safe-bottom));
-        background: rgba(11, 9, 14, 0.96);
+        position: relative;
+        flex-shrink: 0;
+        width: 100%;
+        padding: 8px 0 max(10px, calc(var(--safe-bottom) - 10px)) 0;
+        background: rgba(11, 9, 14, 0.98);
         backdrop-filter: blur(22px);
         -webkit-backdrop-filter: blur(22px);
         border-top: 1px solid var(--border-hairline);
@@ -3260,6 +3270,26 @@
         <div class="setup-banner" id="setupBanner"></div>
         <div id="viewContainer"></div>
       </div>
+
+  <!-- ==================== FLOATING MOBILE MINI PLAYER ==================== -->
+  <div class="mobile-mini-player" id="mobileMiniPlayer">
+    <div class="mini-cover shimmer-box" id="miniCover"></div>
+    <div class="mini-info">
+      <div class="mini-title" id="miniTitle">Not Playing</div>
+      <div class="mini-artist" id="miniArtist">Tap a song to listen</div>
+    </div>
+    <button class="icon-action-btn" id="miniLikeBtn" onclick="event.stopPropagation(); toggleLikeCurrent()" aria-label="Like">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+    </button>
+    <button class="icon-action-btn has-buffer-ring" id="miniPlayBtn" onclick="event.stopPropagation(); togglePlayPause()" aria-label="Play or Pause" style="color: var(--gold);">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+    </button>
+    <div class="mini-progress-track">
+      <div class="mini-progress-fill" id="miniProgressFill"></div>
+    </div>
+  </div>
     </main>
 
     <!-- ==================== RIGHT PLAYER PANEL (TABLET & DESKTOP) ==================== -->
@@ -3385,27 +3415,6 @@
         <div class="rp-queue-wrap" id="deskQueueBody"></div>
       </div>
     </aside>
-  </div>
-
-  <!-- ==================== FLOATING MOBILE MINI PLAYER ==================== -->
-  <div class="mobile-mini-player" id="mobileMiniPlayer">
-    <div class="mini-cover shimmer-box" id="miniCover"></div>
-    <div class="mini-info">
-      <div class="mini-title" id="miniTitle">Not Playing</div>
-      <div class="mini-artist" id="miniArtist">Tap a song to listen</div>
-    </div>
-    <button class="icon-action-btn" id="miniLikeBtn" onclick="event.stopPropagation(); toggleLikeCurrent()" aria-label="Like">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-      </svg>
-    </button>
-    <button class="icon-action-btn has-buffer-ring" id="miniPlayBtn" onclick="event.stopPropagation(); togglePlayPause()" aria-label="Play or Pause" style="color: var(--gold);">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-    </button>
-    <div class="mini-progress-track">
-      <div class="mini-progress-fill" id="miniProgressFill"></div>
-    </div>
-  </div>
 
   <!-- ==================== MOBILE BOTTOM NAV ==================== -->
   <nav class="mobile-bottom-nav">
@@ -3430,6 +3439,7 @@
       Library
     </button>
   </nav>
+  </div>
 
   <!-- ==================== FULL-SCREEN NOW PLAYING SHEET ==================== -->
   <div class="np-sheet" id="npSheet">
@@ -3831,9 +3841,40 @@
     /* =========================================================
        AURIO CONFIGURATION & STATE
        ========================================================= */
+    /* =========================================================
+       TRUE FULL-SCREEN VIEWPORT FIX (iOS STANDALONE PWA)
+       ========================================================= */
+    function syncViewportHeight() {
+      const isStandalone =
+        window.navigator.standalone === true ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      const isIOS =
+        /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      if (isIOS && isStandalone) {
+        document.documentElement.classList.add('ios-standalone');
+        const isLandscape = window.innerWidth > window.innerHeight;
+        const physH = isLandscape
+          ? Math.min(window.screen.width, window.screen.height)
+          : Math.max(window.screen.width, window.screen.height);
+        const fullH = Math.max(window.innerHeight, physH);
+        document.documentElement.style.setProperty('--app-height', `${fullH}px`);
+        window.scrollTo(0, 0);
+      } else {
+        document.documentElement.classList.remove('ios-standalone');
+        document.documentElement.style.setProperty('--app-height', `${window.innerHeight}px`);
+      }
+    }
+
+    syncViewportHeight();
+    window.addEventListener('resize', syncViewportHeight, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(syncViewportHeight, 120), { passive: true });
+    window.addEventListener('pageshow', syncViewportHeight, { passive: true });
+
     const APP_NAME = 'AURIO';
     const ICON_FALLBACK = './assets/icon-dark-512.png';
-    const APP_CACHE = 'aurio-app-shell-v7';
+    const APP_CACHE = 'aurio-app-shell-v8';
     const AUDIO_CACHE = 'aurio-offline-tracks-v1';
 
     const STORAGE_KEYS = {
