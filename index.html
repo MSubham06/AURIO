@@ -75,10 +75,24 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      position: fixed;
-      inset: 0;
+    html {
       width: 100%;
+      height: 100%;
+      height: -webkit-fill-available;
+      background: var(--bg-base);
+      overscroll-behavior: none;
+    }
+
+    body {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      min-height: 100%;
+      min-height: -webkit-fill-available;
+      min-height: 100lvh;
       height: 100%;
       background: var(--bg-base);
       color: var(--text-primary);
@@ -86,6 +100,7 @@
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
       user-select: none;
+      overscroll-behavior: none;
     }
 
     button {
@@ -381,17 +396,23 @@
        APP SHELL (DESKTOP + AMBIENT BACKGROUND)
        ========================================================= */
     .app-shell {
+      position: fixed;
+      inset: 0;
       display: grid;
-      grid-template-columns: var(--sidebar-width) 1fr;
-      grid-template-rows: 1fr var(--player-height);
-      grid-template-areas:
-        "sidebar main"
-        "player player";
+      grid-template-columns: 248px minmax(0, 1fr) 332px;
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-areas: "sidebar main rightpanel";
       width: 100%;
       height: 100%;
       gap: 8px;
-      padding: 8px 8px 0 8px;
+      padding: 8px;
       background: var(--bg-base);
+    }
+
+    @media (max-width: 1120px) and (min-width: 821px) {
+      .app-shell {
+        grid-template-columns: 204px minmax(0, 1fr) 288px;
+      }
     }
 
     /* =========================================================
@@ -1572,54 +1593,134 @@
     }
 
     /* =========================================================
-       DESKTOP PLAYER BAR
+       RIGHT PLAYER PANEL (TABLET & DESKTOP 3RD COLUMN)
        ========================================================= */
-    .player-bar {
-      grid-area: player;
-      background: rgba(16, 13, 21, 0.96);
-      border-top: 1px solid var(--border-hairline);
-      display: grid;
-      grid-template-columns: 1fr minmax(280px, 540px) 1fr;
-      align-items: center;
-      gap: 16px;
-      padding: 0 18px;
-      height: var(--player-height);
-      z-index: 30;
+    .right-player-panel {
+      grid-area: rightpanel;
+      background: radial-gradient(ellipse 110% 45% at 50% 0%, rgba(107, 88, 124, 0.28) 0%, var(--bg-surface) 58%);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
     }
 
-    .player-left {
+    .rp-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .player-cover {
-      width: 56px;
-      height: 56px;
-      border-radius: 8px;
-      overflow: hidden;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 14px 10px 16px;
+      border-bottom: 1px solid var(--border-hairline);
       flex-shrink: 0;
-      position: relative;
-      background: var(--bg-charcoal);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
     }
 
-    .player-track-info { min-width: 0; flex: 1; }
+    .rp-tabs {
+      display: inline-flex;
+      background: rgba(11, 9, 14, 0.55);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
 
-    .player-title {
-      font-size: 14px;
-      font-weight: 600;
+    .rp-tab-btn {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .rp-tab-btn.active {
+      background: rgba(107, 88, 124, 0.34);
+      color: var(--gold);
+    }
+
+    .rp-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rp-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .rp-player-section {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .rp-visual-frame {
+      width: 100%;
+      max-width: 248px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      background: #14101A;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rp-visual-frame.is-paused {
+      transform: scale(0.96);
+    }
+
+    .rp-visual-frame .np-art-wrap {
+      position: absolute;
+      inset: 0;
+    }
+
+    .rp-visual-frame.viz-mode .np-art-wrap {
+      transform: translateY(-14%) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rp-visual-frame.viz-mode .np-viz-layer {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .rp-track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rp-track-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .rp-title {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      color: var(--text-primary);
     }
 
-    .player-artist {
-      font-size: 12px;
+    .rp-artist {
+      font-size: 12.5px;
       color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
@@ -1627,17 +1728,241 @@
       margin-top: 2px;
     }
 
-    .player-center {
+    .rp-controls {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      padding: 2px 4px;
     }
 
-    .ctrl-row {
+    .rp-play-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gold-grad);
+      color: var(--gold-text);
+      box-shadow: 0 8px 20px rgba(243, 191, 76, 0.28);
+    }
+
+    .rp-volume-row {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .rp-queue-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .rp-queue-heading {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .rp-queue-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .right-player-panel.queue-only .rp-player-section,
+    .right-player-panel.queue-only .rp-queue-divider {
+      display: none;
+    }
+
+    /* =========================================================
+       QUEUE ITEMS: DRAG HANDLE + REMOVE (×) + ADD (+)
+       ========================================================= */
+    .queue-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .queue-add-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 700;
+      gap: 5px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .queue-add-btn:hover {
+      background: rgba(243, 191, 76, 0.24);
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid transparent;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .queue-item.is-dragging {
+      opacity: 0.42;
+      background: rgba(107, 88, 124, 0.28);
+      border-color: var(--gold-border);
+    }
+
+    .queue-item.drop-above {
+      box-shadow: inset 0 2.5px 0 var(--gold);
+    }
+
+    .queue-item.drop-below {
+      box-shadow: inset 0 -2.5px 0 var(--gold);
+    }
+
+    .queue-drag-handle {
+      width: 24px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+      border-radius: 6px;
+    }
+
+    .queue-drag-handle:hover,
+    .queue-drag-handle:active {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.06);
+      cursor: grabbing;
+    }
+
+    .queue-remove-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .queue-remove-btn:hover {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .queue-drag-ghost {
+      position: fixed;
+      z-index: 300;
+      pointer-events: none;
+      background: rgba(34, 29, 44, 0.96);
+      border: 1px solid var(--gold);
+      border-radius: 11px;
+      padding: 7px 10px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 280px;
+      max-width: calc(100vw - 32px);
+      transform: scale(1.02);
+    }
+
+    /* Add-to-Queue Picker Sheet */
+    .picker-search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .picker-search-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .picker-search-input {
+      width: 100%;
+      height: 40px;
+      background: rgba(11, 9, 14, 0.72);
+      border: 1px solid var(--border-purple);
+      border-radius: 11px;
+      padding: 0 14px 0 38px;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .picker-search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .picker-list {
+      max-height: 48vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .picker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      background: rgba(44, 40, 48, 0.36);
+      border: 1px solid transparent;
+    }
+
+    .picker-row:hover {
+      background: rgba(107, 88, 124, 0.22);
+      border-color: var(--border-hairline);
+    }
+
+    .picker-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .picker-mini-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border-purple);
+      background: rgba(18, 15, 22, 0.7);
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+    }
+
+    .picker-mini-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .picker-mini-btn.gold {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold);
     }
 
     .ctrl-btn {
@@ -1664,15 +1989,6 @@
       background: var(--gold);
     }
 
-    .ctrl-play-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--gold-grad);
-      color: var(--gold-text);
-      box-shadow: 0 4px 16px rgba(243, 191, 76, 0.25);
-    }
-
     .seek-row {
       width: 100%;
       display: flex;
@@ -1684,7 +2000,7 @@
       font-size: 11px;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
-      min-width: 38px;
+      min-width: 36px;
       text-align: center;
     }
 
@@ -1734,20 +2050,6 @@
       background: var(--gold-bright);
     }
 
-    .player-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .volume-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 120px;
-    }
-
     /* =========================================================
        MOBILE MINI PLAYER & BOTTOM NAV
        ========================================================= */
@@ -1766,6 +2068,8 @@
       left: 0;
       width: 100%;
       height: 100%;
+      min-height: 100lvh;
+      min-height: -webkit-fill-available;
       z-index: 80;
       background: var(--bg-base);
       display: flex;
@@ -1800,10 +2104,13 @@
 
     .np-bg-scrim {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: -60px;
       background:
-        radial-gradient(ellipse 85% 45% at 50% 24%, rgba(107, 88, 124, 0.32) 0%, transparent 65%),
-        linear-gradient(180deg, rgba(11, 9, 14, 0.42) 0%, rgba(18, 14, 24, 0.78) 56%, rgba(11, 9, 14, 0.98) 100%);
+        radial-gradient(ellipse 85% 45% at 50% 24%, rgba(107, 88, 124, 0.34) 0%, transparent 65%),
+        linear-gradient(180deg, rgba(11, 9, 14, 0.38) 0%, rgba(18, 14, 24, 0.78) 58%, #0B090E 96%);
       pointer-events: none;
     }
 
@@ -1817,7 +2124,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(10px + var(--safe-top)) 24px calc(24px + var(--safe-bottom)) 24px;
+      padding: calc(10px + var(--safe-top)) 24px calc(10px + var(--safe-bottom)) 24px;
     }
 
     .np-drag-handle {
@@ -1874,7 +2181,7 @@
     }
 
     .np-visual-frame {
-      width: min(100%, 368px, 47vh);
+      width: min(100%, 380px, 48vh);
       aspect-ratio: 1 / 1;
       border-radius: 18px;
       overflow: hidden;
@@ -2621,27 +2928,55 @@
 
     .toast-wrap {
       position: fixed;
-      bottom: calc(var(--player-height) + 18px);
+      top: calc(14px + var(--safe-top));
       left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      z-index: 120;
-      background: var(--gold-grad);
-      color: var(--gold-text);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 10px 18px;
+      transform: translate(-50%, -18px) scale(0.96);
+      z-index: 250;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(24, 20, 32, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 9px 16px 9px 10px;
       border-radius: 999px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(107, 88, 124, 0.2);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       max-width: calc(100vw - 32px);
-      text-align: center;
     }
 
     .toast-wrap.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .toast-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .toast-wrap.toast-error .toast-icon {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .toast-text {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* =========================================================
@@ -2657,7 +2992,7 @@
       }
 
       .sidebar,
-      .player-bar { display: none; }
+      .right-player-panel { display: none; }
 
       .main-area {
         border-radius: 0;
@@ -2800,9 +3135,10 @@
         left: 0;
         right: 0;
         bottom: 0;
-        height: calc(var(--mobile-nav-height) + var(--safe-bottom));
-        padding-bottom: var(--safe-bottom);
-        background: rgba(11, 9, 14, 0.94);
+        min-height: calc(56px + var(--safe-bottom));
+        padding-top: 6px;
+        padding-bottom: calc(4px + var(--safe-bottom));
+        background: rgba(11, 9, 14, 0.96);
         backdrop-filter: blur(22px);
         -webkit-backdrop-filter: blur(22px);
         border-top: 1px solid var(--border-hairline);
@@ -2820,7 +3156,7 @@
       .mob-nav-btn.active { color: var(--gold); }
 
       .toast-wrap {
-        bottom: calc(var(--mobile-nav-height) + var(--mobile-mini-height) + 20px + var(--safe-bottom));
+        top: calc(12px + var(--safe-top));
       }
     }
   </style>
@@ -2926,110 +3262,129 @@
       </div>
     </main>
 
-    <!-- ==================== DESKTOP PLAYER BAR ==================== -->
-    <footer class="player-bar">
-      <div class="player-left">
-        <div class="player-cover shimmer-box" id="playerCover" onclick="openNowPlaying()" title="Expand Now Playing"></div>
-        <div class="player-track-info">
-          <div class="player-title" id="playerTitle">Not Playing</div>
-          <div class="player-artist" id="playerArtist">Pick a playlist to start listening</div>
+    <!-- ==================== RIGHT PLAYER PANEL (TABLET & DESKTOP) ==================== -->
+    <aside class="right-player-panel" id="rightPlayerPanel">
+      <div class="rp-header">
+        <div class="rp-tabs" role="tablist">
+          <button class="rp-tab-btn active" id="rpTabPlayer" onclick="setRightPanelTab('player')">Now Playing</button>
+          <button class="rp-tab-btn" id="rpTabQueue" onclick="setRightPanelTab('queue')">Up Next</button>
         </div>
-        <button class="icon-action-btn" id="playerLikeBtn" onclick="toggleLikeCurrent()" title="Like song" aria-label="Like song">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="player-center">
-        <div class="ctrl-row">
-          <button class="ctrl-btn" id="btnShuffle" onclick="toggleShuffle()" title="Shuffle" aria-label="Shuffle">
+        <div class="rp-header-actions">
+          <button class="ctrl-btn" id="deskEqBtn" onclick="openEqSheet()" title="Bass Pusher & EQ" aria-label="Bass Pusher and EQ">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 3 21 3 21 8"></polyline>
-              <line x1="4" y1="20" x2="21" y2="3"></line>
-              <polyline points="21 16 21 21 16 21"></polyline>
-              <line x1="15" y1="15" x2="21" y2="21"></line>
-              <line x1="4" y1="4" x2="9" y2="9"></line>
+              <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line>
             </svg>
           </button>
-
-          <button class="ctrl-btn" onclick="playPrev()" title="Previous" aria-label="Previous">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6 5h2v14H6V5zm3.5 7 9.5 7V5l-9.5 7z"></path>
-            </svg>
-          </button>
-
-          <button class="ctrl-play-btn has-buffer-ring" id="btnPlayPause" onclick="togglePlayPause()" title="Play / Pause" aria-label="Play or Pause">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-          </button>
-
-          <button class="ctrl-btn" onclick="playNext(false)" title="Next" aria-label="Next">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16 5h2v14h-2V5zM5 19l9.5-7L5 5v14z"></path>
-            </svg>
-          </button>
-
-          <button class="ctrl-btn" id="btnRepeat" onclick="cycleRepeat()" title="Repeat" aria-label="Repeat">
+          <button class="ctrl-btn" id="deskSleepBtn" onclick="openSleepSheet()" title="Sleep Timer" aria-label="Sleep Timer">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="17 1 21 5 17 9"></polyline>
-              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-              <polyline points="7 23 3 19 7 15"></polyline>
-              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
         </div>
-
-        <div class="seek-row">
-          <span class="time-label" id="timeCurrent">0:00</span>
-          <input type="range" class="range-slider" id="seekSlider" min="0" max="1000" value="0" aria-label="Seek" />
-          <span class="time-label" id="timeTotal">0:00</span>
-        </div>
       </div>
 
-      <div class="player-right">
-        <button class="ctrl-btn" id="deskEqBtn" onclick="openEqSheet()" title="Bass Pusher & EQ" aria-label="Bass Pusher and EQ">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="4" y1="21" x2="4" y2="14"></line>
-            <line x1="4" y1="10" x2="4" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12" y2="3"></line>
-            <line x1="20" y1="21" x2="20" y2="16"></line>
-            <line x1="20" y1="12" x2="20" y2="3"></line>
-            <line x1="1" y1="14" x2="7" y2="14"></line>
-            <line x1="9" y1="8" x2="15" y2="8"></line>
-            <line x1="17" y1="16" x2="23" y2="16"></line>
-          </svg>
-        </button>
+      <div class="rp-scroll">
+        <div class="rp-player-section">
+          <div class="rp-visual-frame is-paused" id="deskVisualFrame">
+            <div class="np-art-wrap shimmer-box" id="playerCover"></div>
+            <div class="np-viz-layer" aria-label="Sound wave visualizer">
+              <div class="np-viz-header">
+                <span class="np-viz-badge"><span class="np-viz-dot"></span>Sound Wave</span>
+              </div>
+              <canvas class="np-viz-canvas" id="deskVizCanvas"></canvas>
+            </div>
+            <button class="np-viz-toggle-pill" id="deskVizToggleBtn" onclick="toggleVizMode()" title="Switch between Cover Art and Sound Wave">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="10" width="3" height="10" rx="1.5"></rect>
+                <rect x="8.5" y="4" width="3" height="16" rx="1.5"></rect>
+                <rect x="14" y="7" width="3" height="13" rx="1.5"></rect>
+                <rect x="19.5" y="12" width="3" height="8" rx="1.5"></rect>
+              </svg>
+              <span>Wave</span>
+            </button>
+          </div>
 
-        <button class="ctrl-btn" id="deskSleepBtn" onclick="openSleepSheet()" title="Sleep Timer" aria-label="Sleep Timer">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
+          <div class="rp-track-row">
+            <div class="rp-track-meta">
+              <div class="rp-title" id="playerTitle">Not Playing</div>
+              <div class="rp-artist" id="playerArtist">Pick a playlist to start</div>
+            </div>
+            <button class="icon-action-btn" id="playerLikeBtn" onclick="toggleLikeCurrent()" title="Like song" aria-label="Like song">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </div>
 
-        <button class="ctrl-btn" onclick="toggleQueue(true)" title="Queue" aria-label="Queue">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="8" y1="6" x2="21" y2="6"></line>
-            <line x1="8" y1="12" x2="21" y2="12"></line>
-            <line x1="8" y1="18" x2="21" y2="18"></line>
-            <line x1="3" y1="6" x2="3.01" y2="6"></line>
-            <line x1="3" y1="12" x2="3.01" y2="12"></line>
-            <line x1="3" y1="18" x2="3.01" y2="18"></line>
-          </svg>
-        </button>
+          <div class="seek-row">
+            <span class="time-label" id="timeCurrent">0:00</span>
+            <input type="range" class="range-slider" id="seekSlider" min="0" max="1000" value="0" aria-label="Seek" />
+            <span class="time-label" id="timeTotal">0:00</span>
+          </div>
 
-        <div class="volume-wrap">
-          <button class="ctrl-btn" id="btnMute" onclick="toggleMute()" title="Mute" aria-label="Mute">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-            </svg>
+          <div class="rp-controls">
+            <button class="ctrl-btn" id="btnShuffle" onclick="toggleShuffle()" title="Shuffle" aria-label="Shuffle">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+            </button>
+
+            <button class="ctrl-btn" onclick="playPrev()" title="Previous" aria-label="Previous" style="color:var(--text-primary);">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 5h2v14H6V5zm3.5 7 9.5 7V5l-9.5 7z"></path>
+              </svg>
+            </button>
+
+            <button class="rp-play-btn has-buffer-ring" id="btnPlayPause" onclick="togglePlayPause()" title="Play / Pause" aria-label="Play or Pause">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            </button>
+
+            <button class="ctrl-btn" onclick="playNext(false)" title="Next" aria-label="Next" style="color:var(--text-primary);">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 5h2v14h-2V5zM5 19l9.5-7L5 5v14z"></path>
+              </svg>
+            </button>
+
+            <button class="ctrl-btn" id="btnRepeat" onclick="cycleRepeat()" title="Repeat" aria-label="Repeat">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="rp-volume-row">
+            <button class="ctrl-btn" id="btnMute" onclick="toggleMute()" title="Mute" aria-label="Mute">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </button>
+            <input type="range" class="range-slider" id="volumeSlider" min="0" max="1" step="0.01" value="0.9" aria-label="Volume" />
+          </div>
+        </div>
+
+        <div class="rp-queue-divider">
+          <span class="rp-queue-heading">Up Next</span>
+          <button class="queue-add-btn" onclick="openAddToQueueSheet()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add
           </button>
-          <input type="range" class="range-slider" id="volumeSlider" min="0" max="1" step="0.01" value="0.9" aria-label="Volume" />
         </div>
+
+        <div class="rp-queue-wrap" id="deskQueueBody"></div>
       </div>
-    </footer>
+    </aside>
   </div>
 
   <!-- ==================== FLOATING MOBILE MINI PLAYER ==================== -->
@@ -3195,12 +3550,18 @@
   <aside class="queue-drawer" id="queueDrawer">
     <div class="queue-header">
       <h2>Up Next</h2>
-      <button class="icon-action-btn" onclick="toggleQueue(false)" aria-label="Close Queue">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
+      <div class="queue-header-actions">
+        <button class="queue-add-btn" onclick="openAddToQueueSheet()" aria-label="Add song to queue">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Add Song
+        </button>
+        <button class="icon-action-btn" onclick="toggleQueue(false)" aria-label="Close Queue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
     <div class="queue-body" id="queueBody"></div>
   </aside>
@@ -3420,6 +3781,31 @@
     </div>
   </section>
 
+  <section class="tool-sheet" id="addToQueueSheet" aria-label="Add Song to Queue">
+    <div class="tool-sheet-handle"></div>
+    <div class="tool-sheet-header">
+      <div>
+        <div class="tool-sheet-title">Add to Queue</div>
+        <div class="tool-sheet-sub">Pick any track to play next or add to queue</div>
+      </div>
+      <button class="icon-action-btn" onclick="closeToolSheets()" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="picker-search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input type="text" class="picker-search-input" id="queuePickerInput" placeholder="Search songs or artists..." oninput="renderAddToQueueList(this.value)" />
+    </div>
+
+    <div class="picker-list" id="queuePickerList"></div>
+  </section>
+
   <!-- ==================== CONFIRM MODAL ==================== -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
@@ -3433,10 +3819,13 @@
   </div>
 
   <!-- ==================== TOAST ==================== -->
-  <div class="toast-wrap" id="toast"></div>
+  <div class="toast-wrap" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon" id="toastIcon"></span>
+    <span class="toast-text" id="toastText"></span>
+  </div>
 
   <!-- ==================== AUDIO ENGINE ==================== -->
-  <audio id="audioEl" preload="metadata"></audio>
+  <audio id="audioEl" preload="auto" playsinline webkit-playsinline></audio>
 
   <script>
     /* =========================================================
@@ -3444,7 +3833,7 @@
        ========================================================= */
     const APP_NAME = 'AURIO';
     const ICON_FALLBACK = './assets/icon-dark-512.png';
-    const APP_CACHE = 'aurio-app-shell-v6';
+    const APP_CACHE = 'aurio-app-shell-v7';
     const AUDIO_CACHE = 'aurio-offline-tracks-v1';
 
     const STORAGE_KEYS = {
@@ -3586,12 +3975,37 @@
       return 'Good evening';
     }
 
-    function showToast(message) {
+    function showToast(message, type = 'auto') {
       const el = document.getElementById('toast');
-      el.textContent = message;
+      const iconEl = document.getElementById('toastIcon');
+      const textEl = document.getElementById('toastText');
+      const lower = String(message || '').toLowerCase();
+
+      let kind = type;
+      if (kind === 'auto') {
+        if (lower.includes('fail') || lower.includes('could not') || lower.includes('error') || lower.includes('offline —') || lower.includes('connect to')) kind = 'error';
+        else if (lower.includes('liked')) kind = 'heart';
+        else if (lower.includes('sleep') || lower.includes('stop after')) kind = 'sleep';
+        else if (lower.includes('bass') || lower.includes('eq')) kind = 'eq';
+        else if (lower.includes('queue') || lower.includes('play next')) kind = 'queue';
+        else kind = 'info';
+      }
+
+      const iconMap = {
+        info: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
+        heart: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`,
+        sleep: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`,
+        eq: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="6" y1="20" x2="6" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="18" y1="20" x2="18" y2="13"></line></svg>`,
+        queue: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>`,
+        error: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`
+      };
+
+      el.classList.toggle('toast-error', kind === 'error');
+      iconEl.innerHTML = iconMap[kind] || iconMap.info;
+      textEl.textContent = message;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
     function openModal(title, message, confirmLabel, onConfirm) {
@@ -4190,12 +4604,14 @@
       loadAndPlayTrack(state.playQueue[idx], true);
     }
 
+    let pendingForegroundSync = false;
+
     function loadAndPlayTrack(trackId, autoplay = true) {
       const track = state.allTracksMap.get(trackId);
       if (!track) return;
 
       if (!navigator.onLine && !state.cachedUrls.has(track.url)) {
-        showToast('Offline — download this track or playlist first.');
+        showToast('Offline — download this track or playlist first.', 'error');
         return;
       }
 
@@ -4205,18 +4621,17 @@
         playlistId: state.currentPlaylistId || track.playlistId
       });
 
-      if (audio.src !== track.url) {
-        setBuffering(true);
+      // Start playback IMMEDIATELY before DOM updates so iOS background/lock-screen grace window stays intact
+      const urlChanged = audio.src !== track.url;
+      if (urlChanged) {
+        if (!document.hidden) setBuffering(true);
         audio.src = track.url;
-        audio.load();
       }
 
-      updatePlayerMetadataUI(track);
-      renderCurrentView(false);
-      renderQueue();
-      updateMediaSession(track);
-
       if (autoplay) {
+        if (webAudio.ready && webAudio.ctx && webAudio.ctx.state === 'suspended') {
+          webAudio.ctx.resume().catch(() => {});
+        }
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => {
@@ -4225,6 +4640,17 @@
             syncPlayIcons();
           });
         }
+      }
+
+      updateMediaSession(track);
+
+      // If screen is locked / app in background, defer heavy DOM work until foregrounded
+      if (document.hidden) {
+        pendingForegroundSync = true;
+      } else {
+        updatePlayerMetadataUI(track);
+        renderCurrentView(false);
+        renderQueue();
       }
     }
 
@@ -4359,6 +4785,8 @@
       document.getElementById('miniPlayBtn').innerHTML = playing ? ICONS.pause(22) : ICONS.play(22);
       document.getElementById('npPlayBtn').innerHTML = playing ? ICONS.pause(26) : ICONS.play(26);
       document.getElementById('npVisualFrame').classList.toggle('is-paused', !playing);
+      const deskVF = document.getElementById('deskVisualFrame');
+      if (deskVF) deskVF.classList.toggle('is-paused', !playing);
 
       document.querySelectorAll('.eq-bars').forEach((el) => el.classList.toggle('paused', !playing));
 
@@ -4438,31 +4866,67 @@
       if (!('mediaSession' in navigator)) return;
       const pl = getPlaylistById(track.playlistId);
       const artwork = [];
-      if (track.cover) artwork.push({ src: encodePath(track.cover), sizes: '400x400', type: 'image/jpeg' });
-      if (pl && pl.cover) artwork.push({ src: encodePath(pl.cover), sizes: '512x512', type: 'image/jpeg' });
-      artwork.push({ src: ICON_FALLBACK, sizes: '512x512', type: 'image/png' });
+      if (track.cover) artwork.push({ src: getCanonicalUrl(track.cover), sizes: '400x400', type: 'image/jpeg' });
+      if (pl && pl.cover) artwork.push({ src: getCanonicalUrl(pl.cover), sizes: '512x512', type: 'image/jpeg' });
+      artwork.push({ src: getCanonicalUrl(ICON_FALLBACK), sizes: '512x512', type: 'image/png' });
 
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: track.title,
-        artist: track.artist,
-        album: pl ? pl.name : APP_NAME,
-        artwork
-      });
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: track.title,
+          artist: track.artist,
+          album: pl ? pl.name : APP_NAME,
+          artwork
+        });
+      } catch {}
 
-      navigator.mediaSession.setActionHandler('play', () => audio.play().catch(() => {}));
-      navigator.mediaSession.setActionHandler('pause', () => audio.pause());
-      navigator.mediaSession.setActionHandler('previoustrack', () => playPrev());
-      navigator.mediaSession.setActionHandler('nexttrack', () => playNext(false));
-      navigator.mediaSession.setActionHandler('seekbackward', () => {
-        audio.currentTime = Math.max(0, audio.currentTime - 10);
+      const bindHandler = (action, fn) => {
+        try { navigator.mediaSession.setActionHandler(action, fn); } catch {}
+      };
+      bindHandler('play', () => {
+        if (webAudio.ready && webAudio.ctx && webAudio.ctx.state === 'suspended') {
+          webAudio.ctx.resume().catch(() => {});
+        }
+        audio.play().catch(() => {});
       });
-      navigator.mediaSession.setActionHandler('seekforward', () => {
-        if (Number.isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+      bindHandler('pause', () => audio.pause());
+      bindHandler('stop', () => { audio.pause(); audio.currentTime = 0; });
+      bindHandler('previoustrack', () => playPrev());
+      bindHandler('nexttrack', () => playNext(false));
+      bindHandler('seekbackward', (d) => {
+        audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 10));
       });
-      navigator.mediaSession.setActionHandler('seekto', (details) => {
-        if (details.seekTime != null && Number.isFinite(audio.duration)) audio.currentTime = details.seekTime;
+      bindHandler('seekforward', (d) => {
+        if (Number.isFinite(audio.duration)) {
+          audio.currentTime = Math.min(audio.duration, audio.currentTime + ((d && d.seekOffset) || 10));
+        }
+      });
+      bindHandler('seekto', (details) => {
+        if (details && details.seekTime != null && Number.isFinite(audio.duration)) {
+          audio.currentTime = Math.max(0, Math.min(audio.duration, details.seekTime));
+        }
       });
     }
+
+    // Keep iPhone lock-screen & background audio rock solid
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopVizLoop();
+        if (webAudio.ready && webAudio.ctx && state.isPlaying && webAudio.ctx.state === 'suspended') {
+          webAudio.ctx.resume().catch(() => {});
+        }
+      } else {
+        if (pendingForegroundSync && state.currentTrackId) {
+          pendingForegroundSync = false;
+          const track = state.allTracksMap.get(state.currentTrackId);
+          if (track) {
+            updatePlayerMetadataUI(track);
+            renderCurrentView(false);
+            renderQueue();
+          }
+        }
+        if (vizState.active) startVizLoop();
+      }
+    });
 
     /* =========================================================
        AUDIO EVENTS & SEEK SLIDERS
@@ -5246,20 +5710,127 @@
       if (open) renderQueue();
     }
 
-    function renderQueue() {
-      const body = document.getElementById('queueBody');
-      if (state.playQueue.length === 0) {
-        body.innerHTML = `<div class="empty-state"><p>Queue is empty. Play any playlist to populate it.</p></div>`;
+    function setRightPanelTab(tab) {
+      const panel = document.getElementById('rightPlayerPanel');
+      const tPlayer = document.getElementById('rpTabPlayer');
+      const tQueue = document.getElementById('rpTabQueue');
+      if (!panel) return;
+      const isQueueOnly = tab === 'queue';
+      panel.classList.toggle('queue-only', isQueueOnly);
+      if (tPlayer) tPlayer.classList.toggle('active', !isQueueOnly);
+      if (tQueue) tQueue.classList.toggle('active', isQueueOnly);
+    }
+
+    function removeFromQueue(qIdx, evt) {
+      if (evt) evt.stopPropagation();
+      if (qIdx <= state.queueIndex || qIdx >= state.playQueue.length) return;
+      const removedId = state.playQueue.splice(qIdx, 1)[0];
+      const t = state.allTracksMap.get(removedId);
+      renderQueue();
+      showToast(t ? `Removed "${t.title}" from queue` : 'Removed from queue', 'queue');
+    }
+
+    function moveQueueItem(fromIdx, toIdx) {
+      if (
+        fromIdx === toIdx ||
+        fromIdx <= state.queueIndex ||
+        toIdx <= state.queueIndex ||
+        fromIdx >= state.playQueue.length ||
+        toIdx >= state.playQueue.length
+      ) {
+        return;
+      }
+      const [moved] = state.playQueue.splice(fromIdx, 1);
+      state.playQueue.splice(toIdx, 0, moved);
+      renderQueue();
+    }
+
+    function addTrackToQueue(trackId, playNextMode = false) {
+      const track = state.allTracksMap.get(trackId);
+      if (!track) return;
+
+      if (state.playQueue.length === 0 || state.queueIndex < 0) {
+        state.baseQueue = [trackId];
+        state.playQueue = [trackId];
+        state.queueIndex = 0;
+        state.currentPlaylistId = track.playlistId;
+        loadAndPlayTrack(trackId, true);
+        showToast(`Playing "${track.title}"`, 'queue');
         return;
       }
 
-      const currentTrack = state.currentTrackId ? state.allTracksMap.get(state.currentTrackId) : null;
-      const upcoming = state.playQueue.slice(state.queueIndex + 1, state.queueIndex + 40);
+      if (playNextMode) {
+        const insertAt = Math.min(state.playQueue.length, state.queueIndex + 1);
+        state.playQueue.splice(insertAt, 0, trackId);
+        renderQueue();
+        showToast(`Play next: "${track.title}"`, 'queue');
+      } else {
+        state.playQueue.push(trackId);
+        renderQueue();
+        showToast(`Added "${track.title}" to queue`, 'queue');
+      }
+    }
 
-      let html = '';
-      if (currentTrack) {
-        html += `<div class="queue-section-label">Now Playing</div>`;
-        html += `
+    function openAddToQueueSheet() {
+      closeToolSheets(true);
+      const input = document.getElementById('queuePickerInput');
+      if (input) input.value = '';
+      renderAddToQueueList('');
+      document.getElementById('toolSheetBackdrop').classList.add('open');
+      document.getElementById('addToQueueSheet').classList.add('open');
+    }
+
+    function renderAddToQueueList(query) {
+      const container = document.getElementById('queuePickerList');
+      if (!container) return;
+      const q = (query || '').trim().toLowerCase();
+      const all = Array.from(state.allTracksMap.values());
+      const list = q
+        ? all.filter(
+            (t) =>
+              t.title.toLowerCase().includes(q) ||
+              t.artist.toLowerCase().includes(q) ||
+              t.playlistName.toLowerCase().includes(q)
+          )
+        : all.slice(0, 60);
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state" style="padding:28px 12px;"><p>No matching songs found.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map(
+          (t) => `
+          <div class="picker-row">
+            <div class="queue-thumb shimmer-box">${renderTrackCoverMarkup(t, 16)}</div>
+            <div style="min-width:0; flex:1;">
+              <div class="queue-item-title">${escapeHtml(t.title)}</div>
+              <div class="queue-item-artist">${escapeHtml(t.artist)}</div>
+            </div>
+            <div class="picker-actions">
+              <button class="picker-mini-btn" onclick="addTrackToQueue('${escapeHtml(t.id)}', true)" title="Play right after current song">Next</button>
+              <button class="picker-mini-btn gold" onclick="addTrackToQueue('${escapeHtml(t.id)}', false)" title="Add to end of queue">+ Add</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function buildQueueItemsHTML(includeNowPlaying) {
+      if (state.playQueue.length === 0) {
+        return `<div class="empty-state" style="padding:30px 12px;"><p>Queue is empty. Play a playlist or tap <strong>+ Add</strong>.</p></div>`;
+      }
+
+      const currentTrack = state.currentTrackId ? state.allTracksMap.get(state.currentTrackId) : null;
+      const upcomingCount = Math.max(0, state.playQueue.length - state.queueIndex - 1);
+      const upcoming = state.playQueue.slice(state.queueIndex + 1, state.queueIndex + 60);
+
+      let markup = '';
+      if (includeNowPlaying && currentTrack) {
+        markup += `<div class="queue-section-label">Now Playing</div>`;
+        markup += `
           <div class="queue-item active">
             <div class="queue-thumb shimmer-box">${renderTrackCoverMarkup(currentTrack, 16)}</div>
             <div style="min-width:0; flex:1;">
@@ -5271,26 +5842,153 @@
       }
 
       if (upcoming.length > 0) {
-        html += `<div class="queue-section-label">Next Up (${state.playQueue.length - state.queueIndex - 1})</div>`;
-        html += upcoming
+        if (includeNowPlaying) {
+          markup += `<div class="queue-section-label">Next Up (${upcomingCount}) • Drag ⋮⋮ to reorder</div>`;
+        }
+        markup += upcoming
           .map((id, offset) => {
             const t = state.allTracksMap.get(id);
             if (!t) return '';
             const qIdx = state.queueIndex + 1 + offset;
             return `
-              <div class="queue-item" onclick="jumpToQueueIndex(${qIdx})">
+              <div class="queue-item" data-qidx="${qIdx}" onclick="jumpToQueueIndex(${qIdx})">
+                <div class="queue-drag-handle" data-drag-qidx="${qIdx}" onclick="event.stopPropagation()" title="Drag to reorder" aria-label="Drag to reorder">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="9" cy="6" r="1.7"></circle><circle cx="15" cy="6" r="1.7"></circle>
+                    <circle cx="9" cy="12" r="1.7"></circle><circle cx="15" cy="12" r="1.7"></circle>
+                    <circle cx="9" cy="18" r="1.7"></circle><circle cx="15" cy="18" r="1.7"></circle>
+                  </svg>
+                </div>
                 <div class="queue-thumb shimmer-box">${renderTrackCoverMarkup(t, 16)}</div>
                 <div style="min-width:0; flex:1;">
                   <div class="queue-item-title">${escapeHtml(t.title)}</div>
                   <div class="queue-item-artist">${escapeHtml(t.artist)}</div>
                 </div>
+                <button class="queue-remove-btn" onclick="removeFromQueue(${qIdx}, event)" title="Remove from queue" aria-label="Remove from queue">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
               </div>
             `;
           })
           .join('');
+      } else {
+        markup += `<div class="empty-state" style="padding:26px 12px;"><p>No upcoming tracks. Tap <strong>+ Add</strong> to queue songs.</p></div>`;
       }
-      body.innerHTML = html;
+
+      return markup;
     }
+
+    function renderQueue() {
+      const mobileBody = document.getElementById('queueBody');
+      if (mobileBody) mobileBody.innerHTML = buildQueueItemsHTML(true);
+
+      const deskBody = document.getElementById('deskQueueBody');
+      if (deskBody) deskBody.innerHTML = buildQueueItemsHTML(false);
+    }
+
+    /* =========================================================
+       UNIFIED POINTER DRAG-TO-REORDER FOR QUEUE (TOUCH + MOUSE)
+       ========================================================= */
+    (function setupQueueDragAndDrop() {
+      let dragging = false;
+      let fromIdx = -1;
+      let targetIdx = -1;
+      let activeContainer = null;
+      let sourceRow = null;
+      let ghostEl = null;
+
+      function clearIndicators() {
+        document.querySelectorAll('.queue-item.drop-above, .queue-item.drop-below').forEach((el) => {
+          el.classList.remove('drop-above', 'drop-below');
+        });
+      }
+
+      function cleanupDrag() {
+        dragging = false;
+        if (sourceRow) sourceRow.classList.remove('is-dragging');
+        if (ghostEl) { ghostEl.remove(); ghostEl = null; }
+        clearIndicators();
+        sourceRow = null;
+        activeContainer = null;
+        fromIdx = -1;
+        targetIdx = -1;
+      }
+
+      document.addEventListener('pointerdown', (e) => {
+        const handle = e.target.closest('.queue-drag-handle');
+        if (!handle) return;
+        const row = handle.closest('.queue-item[data-qidx]');
+        if (!row) return;
+
+        e.preventDefault();
+        fromIdx = parseInt(row.dataset.qidx, 10);
+        if (!Number.isFinite(fromIdx)) return;
+
+        dragging = true;
+        targetIdx = fromIdx;
+        sourceRow = row;
+        activeContainer = row.parentElement;
+        row.classList.add('is-dragging');
+
+        const title = row.querySelector('.queue-item-title')?.textContent || '';
+        const artist = row.querySelector('.queue-item-artist')?.textContent || '';
+        ghostEl = document.createElement('div');
+        ghostEl.className = 'queue-drag-ghost';
+        ghostEl.innerHTML = `<div style="color:var(--gold); flex-shrink:0;">⋮⋮</div><div style="min-width:0; flex:1;"><div class="queue-item-title">${escapeHtml(title)}</div><div class="queue-item-artist">${escapeHtml(artist)}</div></div>`;
+        ghostEl.style.left = `${Math.max(16, e.clientX - 120)}px`;
+        ghostEl.style.top = `${e.clientY - 24}px`;
+        document.body.appendChild(ghostEl);
+
+        try { handle.setPointerCapture(e.pointerId); } catch {}
+      });
+
+      document.addEventListener('pointermove', (e) => {
+        if (!dragging || !activeContainer || !ghostEl) return;
+        e.preventDefault();
+
+        ghostEl.style.left = `${Math.max(16, Math.min(window.innerWidth - 296, e.clientX - 120))}px`;
+        ghostEl.style.top = `${e.clientY - 24}px`;
+
+        const rows = Array.from(activeContainer.querySelectorAll('.queue-item[data-qidx]'));
+        clearIndicators();
+
+        let bestIdx = fromIdx;
+        let placed = false;
+        for (const r of rows) {
+          const rect = r.getBoundingClientRect();
+          const midY = rect.top + rect.height / 2;
+          const rIdx = parseInt(r.dataset.qidx, 10);
+          if (e.clientY < midY) {
+            r.classList.add('drop-above');
+            bestIdx = rIdx > fromIdx ? rIdx - 1 : rIdx;
+            placed = true;
+            break;
+          }
+        }
+        if (!placed && rows.length > 0) {
+          const lastRow = rows[rows.length - 1];
+          lastRow.classList.add('drop-below');
+          bestIdx = parseInt(lastRow.dataset.qidx, 10);
+        }
+        targetIdx = bestIdx;
+      }, { passive: false });
+
+      document.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        const f = fromIdx;
+        const t = targetIdx;
+        cleanupDrag();
+        if (f !== -1 && t !== -1 && f !== t) {
+          moveQueueItem(f, t);
+        }
+      });
+
+      document.addEventListener('pointercancel', () => {
+        if (dragging) cleanupDrag();
+      });
+    })();
 
     /* =========================================================
        KEYBOARD SHORTCUTS & NETWORK LISTENERS
@@ -5370,6 +6068,7 @@
       document.getElementById('settingsSheet').classList.remove('open');
       document.getElementById('sleepSheet').classList.remove('open');
       document.getElementById('eqSheet').classList.remove('open');
+      document.getElementById('addToQueueSheet').classList.remove('open');
       if (!keepBackdrop) {
         document.getElementById('toolSheetBackdrop').classList.remove('open');
       }
@@ -5721,7 +6420,7 @@
     }
 
     function ensureEqReadyOnPlay() {
-      if (!eqState.enabled && !vizState.active) return;
+      if (!eqState.enabled) return;
       if (initWebAudioGraph()) {
         applyEqToAudioGraph();
       }
@@ -5826,32 +6525,44 @@
 
     function toggleVizMode(forceActive = null) {
       vizState.active = forceActive !== null ? Boolean(forceActive) : !vizState.active;
-      const frame = document.getElementById('npVisualFrame');
-      const label = document.getElementById('npVizToggleLabel');
-      const btn = document.getElementById('npVizToggleBtn');
+      const npFrame = document.getElementById('npVisualFrame');
+      const deskFrame = document.getElementById('deskVisualFrame');
+      const npBtn = document.getElementById('npVizToggleBtn');
+      const deskBtn = document.getElementById('deskVizToggleBtn');
       const hintText = document.getElementById('npStageHintText');
 
-      frame.classList.toggle('viz-mode', vizState.active);
+      if (npFrame) npFrame.classList.toggle('viz-mode', vizState.active);
+      if (deskFrame) deskFrame.classList.toggle('viz-mode', vizState.active);
+
+      const coverMarkup = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg><span id="npVizToggleLabel">Cover</span>`;
+      const waveMarkup = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="10" width="3" height="10" rx="1.5"></rect><rect x="8.5" y="4" width="3" height="16" rx="1.5"></rect><rect x="14" y="7" width="3" height="13" rx="1.5"></rect><rect x="19.5" y="12" width="3" height="8" rx="1.5"></rect></svg><span id="npVizToggleLabel">Wave</span>`;
 
       if (vizState.active) {
-        if (initWebAudioGraph()) {
-          applyEqToAudioGraph();
-        }
-        label.textContent = 'Cover';
-        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg><span id="npVizToggleLabel">Cover</span>`;
+        // Do NOT force-create WebAudio here so iPhone native background/lock-screen audio never breaks.
+        if (npBtn) npBtn.innerHTML = coverMarkup;
+        if (deskBtn) deskBtn.innerHTML = coverMarkup.replace('id="npVizToggleLabel"', '');
         if (hintText) hintText.textContent = 'Swipe up to return to Cover Art';
         startVizLoop();
       } else {
-        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="10" width="3" height="10" rx="1.5"></rect><rect x="8.5" y="4" width="3" height="16" rx="1.5"></rect><rect x="14" y="7" width="3" height="13" rx="1.5"></rect><rect x="19.5" y="12" width="3" height="8" rx="1.5"></rect></svg><span id="npVizToggleLabel">Wave</span>`;
+        if (npBtn) npBtn.innerHTML = waveMarkup;
+        if (deskBtn) deskBtn.innerHTML = waveMarkup.replace('id="npVizToggleLabel"', '');
         if (hintText) hintText.textContent = 'Swipe up on art for Sound Wave';
         stopVizLoop();
       }
+      if (typeof syncSettingsSheetUI === 'function') syncSettingsSheetUI();
+    }
+
+    function isAnyVisualizerVisible() {
+      if (document.hidden) return false;
+      const npOpen = document.getElementById('npSheet').classList.contains('open');
+      const isWide = window.innerWidth > 820;
+      return npOpen || isWide;
     }
 
     function startVizLoop() {
       if (vizState.rafId) return;
       const tick = () => {
-        if (!vizState.active || !document.getElementById('npSheet').classList.contains('open')) {
+        if (!vizState.active || !isAnyVisualizerVisible()) {
           vizState.rafId = null;
           return;
         }
@@ -5869,11 +6580,17 @@
     }
 
     function drawSoundWaveFrame() {
-      const canvas = document.getElementById('npVizCanvas');
-      if (!canvas) return;
+      const candidates = [
+        document.getElementById('npVizCanvas'),
+        document.getElementById('deskVizCanvas')
+      ].filter((c) => {
+        if (!c) return false;
+        const r = c.getBoundingClientRect();
+        return r.width > 20 && r.height > 20;
+      });
+      if (candidates.length === 0) return;
+      const canvas = candidates[0];
       const rect = canvas.getBoundingClientRect();
-      if (rect.width < 10 || rect.height < 10) return;
-
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cw = Math.round(rect.width * dpr);
       const ch = Math.round(rect.height * dpr);
@@ -6123,6 +6840,7 @@
       syncNavHighlight();
       renderSidebarLibrary();
       renderCurrentView(false);
+      renderQueue();
       dismissSplash(startTime);
     }
 
